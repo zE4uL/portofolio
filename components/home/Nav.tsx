@@ -38,6 +38,18 @@ export default function Nav({ theme, onToggleTheme, page = "home", center, right
   });
 
   const hrefFor = (id: string) => (isHome ? `#${id}` : id === "about" ? "/about" : `/#${id}`);
+  const [chapter, setChapter] = useState("");
+
+  // Case pages: StoryShell announces the active chapter; show it as a running head.
+  useEffect(() => {
+    if (page !== "case") return;
+    const onChapter = (e: Event) => {
+      const d = (e as CustomEvent<{ label: string; num: string }>).detail;
+      setChapter(d?.label ? `${d.num} ${d.label}` : "");
+    };
+    window.addEventListener("story:chapter", onChapter);
+    return () => window.removeEventListener("story:chapter", onChapter);
+  }, [page]);
 
   // Scroll state + (home only) scroll-spy so the segmented control follows the section in view.
   useEffect(() => {
@@ -114,6 +126,7 @@ export default function Nav({ theme, onToggleTheme, page = "home", center, right
             <div className="hm-nav-context" aria-label="You are reading">
               <span className="hm-live-dot" aria-hidden="true" />
               <span className="hm-nav-context-text">{center}</span>
+              <span className="hm-nav-chapter">{chapter}</span>
             </div>
           ) : (
             <nav className="hm-seg" ref={segRef} aria-label="Sections">

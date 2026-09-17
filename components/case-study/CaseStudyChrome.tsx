@@ -1,7 +1,9 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import PageChrome from "@/components/site/PageChrome";
+import ShaderAtmosphere from "@/components/site/ShaderAtmosphere";
+import StoryShell from "./StoryShell";
 
 type CaseStudyChromeProps = {
   /** Short context label shown in the nav, e.g. "Case study · nowStudio". */
@@ -10,15 +12,24 @@ type CaseStudyChromeProps = {
   rightSlot?: ReactNode;
 };
 
-/** Case study chrome: the same nav as the home page, with the case context in the centre
-    and a scroll progress line underneath. */
+/** Case study chrome: shared nav with the case context, progress line, shader atmosphere,
+    and the StoryShell (chapter rail, skim/full mode, figure lightbox, count-ups). */
 export default function CaseStudyChrome({ context, rightSlot }: CaseStudyChromeProps) {
+  useEffect(() => {
+    document.querySelector(".cs-page")?.classList.add("has-atmos");
+  }, []);
+
   return (
-    <PageChrome
-      page="case"
-      center={tidy(context)}
-      rightSlot={rightSlot ? <span className="hm-nav-extra">{rightSlot}</span> : undefined}
-    />
+    <>
+      <ShaderAtmosphere intensity={1} />
+      <PageChrome
+        page="case"
+        center={tidy(context)}
+        rightSlot={rightSlot ? <span className="hm-nav-extra">{rightSlot}</span> : undefined}
+        backToTop={false}
+      />
+      <StoryShell />
+    </>
   );
 }
 

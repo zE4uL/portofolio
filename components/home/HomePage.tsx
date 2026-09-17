@@ -8,12 +8,14 @@ import Method from "./Method";
 import CareerSlider from "./CareerSlider";
 import AboutStrip from "./AboutStrip";
 import Contact from "./Contact";
+import ShaderAtmosphere from "@/components/site/ShaderAtmosphere";
 
 export default function HomePage() {
   const { theme, toggle } = useSiteTheme();
 
   return (
-    <div className="site home">
+    <div className="site home has-atmos">
+      <ShaderAtmosphere intensity={0.9} />
       <a href="#work" className="hm-skip">
         Skip to work
       </a>
