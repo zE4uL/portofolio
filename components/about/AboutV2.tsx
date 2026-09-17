@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import PageChrome from "@/components/site/PageChrome";
+import ShaderAtmosphere from "@/components/site/ShaderAtmosphere";
 import Contact from "@/components/home/Contact";
 import { Reveal } from "@/components/home/primitives";
 import { CAREER } from "@/components/home/data";
@@ -50,7 +51,8 @@ const BELIEFS = [
 export default function AboutV2() {
   const reduce = useReducedMotion();
   return (
-    <div className="site about-v2">
+    <div className="site about-v2 has-atmos">
+      <ShaderAtmosphere intensity={0.8} />
       <PageChrome page="about" />
       <main>
         <section className="hm-section ab-hero" aria-labelledby="about-h1">

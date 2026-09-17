@@ -90,3 +90,15 @@ Decision: this version lives in its own project, `D:\AG_master\portfolio-v2`, so
   off duty, five beliefs, career list, shared Contact. The old template lists (tools, hobbies,
   reading, listening) were dropped because they did not match the rest of the site.
 - Resume keeps the A4 sheet, gains the shared nav, a Download PDF button, and prints clean.
+
+## Addendum 2 (2026-09-17, later): story system for case studies
+
+User feedback: pages felt boring and text-heavy; the case-study story was hard to follow and scan.
+A judge panel (3 proposals: editorial / game HUD / cinematic; 2 judges) chose the editorial
+"Feature Issue" system. Built as a shared layer (`components/case-study/StoryShell.tsx`,
+`Compare.tsx`, `FlowScrubber.tsx`, `SecHead.tsx`, `components/site/ShaderAtmosphere.tsx`, the
+"Story layer" blocks in `home.css`) plus per-page authoring by 7 parallel agents following
+`docs/story-system.md`. Key rules from the judges: reading mode defaults to Full and is session-scoped
+only; folded prose gets a labelled expander, never silent removal; the chapter deck is real DOM text
+visible in both modes; the shader mounts on fine-pointer desktops with motion allowed only; count-ups
+only on clean numbers; no game vocabulary; screenshots stay large.
