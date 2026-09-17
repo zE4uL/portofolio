@@ -71,3 +71,22 @@ zero hover, zero scroll-jacking, on a phone.
 ## Out of scope
 
 Rewriting case study bodies; the About page; Figma source (code-first prototype, Figma later).
+
+## Addendum, 2026-09-17 (later): one visual world across every page
+
+Decision: this version lives in its own project, `D:\AG_master\portfolio-v2`, so the original
+(`D:\AG_master\portfolio`, untouched, on `main`) and this one can be tested side by side.
+
+- Theme is site-wide. Tokens live on `<html data-theme>`, set pre-paint by a boot script in
+  `app/layout.tsx`, read through `components/theme/store.ts` (`useSiteTheme`). Light paper is the
+  default; dark follows the toggle or `prefers-color-scheme`.
+- Case studies keep their content and structure but are re-themed: legacy `globals.css` variables
+  (`--bg`, `--ink`, `--line`, `--accent`, `--font-grotesk`) are remapped onto the paper palette and
+  Bricolage Grotesque; `.cs-page` overrides compact spacing, centre a 1240px measure, turn inverse
+  sections into tinted bands, and restyle cards, figures, deck, TL;DR, next-case and footer.
+  The wheel-scroll hijack is removed. Chrome is the shared nav with the case context in the centre,
+  a progress line, `All work`, `Resume`, and the theme toggle.
+- About is rebuilt (`components/about/AboutV2.tsx`) from the live site's "The Human" copy: on duty,
+  off duty, five beliefs, career list, shared Contact. The old template lists (tools, hobbies,
+  reading, listening) were dropped because they did not match the rest of the site.
+- Resume keeps the A4 sheet, gains the shared nav, a Download PDF button, and prints clean.

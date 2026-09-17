@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { sans, mono, serif, display } from "@/lib/fonts";
 import { Analytics } from "@vercel/analytics/next";
 import { THEME_BOOT } from "@/components/theme/store";
-import "@/components/home/home.css";
 import "./globals.css";
+import "@/components/home/home.css";
 
 const SITE_URL = "https://ziaulislam.me";
 const DESCRIPTION =
