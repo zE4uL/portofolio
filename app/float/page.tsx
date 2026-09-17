@@ -574,15 +574,15 @@ export default function FloatCaseStudy() {
 
         <div className="float-recog-grid">
           <div>
-            <h6 style={{ fontFamily: "var(--font-jetbrains)", fontSize: 11, letterSpacing: ".22em", textTransform: "uppercase", color: "rgba(10,10,10,0.55)", marginBottom: 16 }}>RECOGNITION</h6>
-            <p style={{ fontFamily: "var(--font-grotesk)", fontSize: 24, lineHeight: 1.3, letterSpacing: "-.02em", color: "#0a0a0a", maxWidth: "36ch" }}>
+            <h6 style={{ fontFamily: "var(--font-jetbrains)", fontSize: 11, letterSpacing: ".22em", textTransform: "uppercase", color: "var(--ink-3)", marginBottom: 16 }}>RECOGNITION</h6>
+            <p style={{ fontFamily: "var(--font-grotesk)", fontSize: 24, lineHeight: 1.3, letterSpacing: "-.02em", color: "var(--ink)", maxWidth: "36ch" }}>
               Pseudo-titled{" "}
               <em style={{ fontStyle: "italic", color: "var(--accent)", fontWeight: 300 }}>&ldquo;Design System Officer&rdquo;</em>{" "}by my Principal Designer in recognition of the Float work.
             </p>
           </div>
           <div>
-            <h6 style={{ fontFamily: "var(--font-jetbrains)", fontSize: 11, letterSpacing: ".22em", textTransform: "uppercase", color: "rgba(10,10,10,0.55)", marginBottom: 16 }}>FOR THE TEAM</h6>
-            <p style={{ fontSize: 16, lineHeight: 1.6, color: "rgba(10,10,10,0.8)", maxWidth: "48ch" }}>
+            <h6 style={{ fontFamily: "var(--font-jetbrains)", fontSize: 11, letterSpacing: ".22em", textTransform: "uppercase", color: "var(--ink-3)", marginBottom: 16 }}>FOR THE TEAM</h6>
+            <p style={{ fontSize: 16, lineHeight: 1.6, color: "var(--ink-2)", maxWidth: "48ch" }}>
               A new product surface that would normally take <b>weeks</b> to scaffold visually now lands in <b style={{ color: "var(--accent)" }}>days</b> — Gameroom proved this with a 2-day foundation phase. New designers onboard against a single library instead of a stack of inconsistent files.
             </p>
           </div>
