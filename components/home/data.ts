@@ -32,6 +32,8 @@ export type WorkTile = {
   url: string;
   wide?: boolean;
   position?: string;
+  /** Extra screenshots that cycle while the tile is hovered (desktop). */
+  frames?: string[];
 };
 
 export const WORK: WorkTile[] = [
@@ -47,6 +49,7 @@ export const WORK: WorkTile[] = [
     url: "6labs.ai",
     wide: true,
     position: "50% 20%",
+    frames: ["/images/work/6labs-ai/oracleQueryFlow.jpg", "/images/work/6labs-ai/baristaSuggestionCard.jpg", "/images/work/6labs-ai/iter3Barista.jpg"],
   },
   {
     slug: "nowstudio",
@@ -59,6 +62,7 @@ export const WORK: WorkTile[] = [
     imageAlt: "nowStudio distribution channels dashboard",
     url: "studio.now.gg",
     position: "0% 0%",
+    frames: ["/images/work/nowstudio/dashboard.jpg", "/images/work/nowstudio/analytics.jpg", "/images/work/nowstudio/rbac.jpg"],
   },
   {
     slug: "float",
@@ -71,6 +75,7 @@ export const WORK: WorkTile[] = [
     imageAlt: "Float design system tokens, radius and type scale",
     url: "figma · storybook",
     position: "50% 30%",
+    frames: ["/images/work/float/buttonMatrix.jpg", "/images/work/float/themeSplit01.jpg", "/images/work/float/tokenSheet.jpg"],
   },
   {
     slug: "bluestacks",
@@ -83,6 +88,7 @@ export const WORK: WorkTile[] = [
     imageAlt: "BlueStacks X game store screens",
     url: "bluestacks.com",
     position: "50% 30%",
+    frames: ["/images/work/bluestacks/paymentsDualTheme.jpg", "/images/work/bluestacks/consoleHero.png", "/images/work/bluestacks/mobileHero.jpg"],
   },
   {
     slug: "gamification",
@@ -95,6 +101,7 @@ export const WORK: WorkTile[] = [
     imageAlt: "BlueStacks Quests reward surfaces",
     url: "bluestacks · now.gg",
     position: "50% 40%",
+    frames: ["/images/work/gamification/paymentsCashback.jpg", "/images/work/gamification/nowggProfile.jpg", "/images/work/gamification/gameRoom.jpg"],
   },
   {
     slug: "ai-native-workflow",
@@ -107,6 +114,7 @@ export const WORK: WorkTile[] = [
     imageAlt: "Internal workshop deck: from Figma to code",
     url: "internal · 6labs",
     position: "0% 50%",
+    frames: ["/images/work/ai-native-workflow/forgeScreenshot.jpg", "/images/work/ai-native-workflow/baristaFigmaToCode.jpg", "/images/work/ai-native-workflow/baristaCodeToFrontend.jpg"],
   },
 ];
 

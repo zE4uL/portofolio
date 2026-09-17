@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { motion, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
 import { Reveal } from "./primitives";
 import { WORK, type WorkTile } from "./data";
@@ -17,6 +17,16 @@ function Tile({ tile, index }: { tile: WorkTile; index: number }) {
   const ix = useSpring(mx, { stiffness: 120, damping: 20 });
   const iy = useSpring(my, { stiffness: 120, damping: 20 });
 
+  // Hover: cycle through extra screenshots so the tile shows the product, not one still.
+  const frames = [tile.image, ...(tile.frames ?? [])];
+  const [hovering, setHovering] = useState(false);
+  const [frame, setFrame] = useState(0);
+  useEffect(() => {
+    if (!hovering || reduce || frames.length < 2) return;
+    const id = setInterval(() => setFrame((f) => (f + 1) % frames.length), 900);
+    return () => clearInterval(id);
+  }, [hovering, reduce, frames.length]);
+
   const onMove = (e: MouseEvent<HTMLDivElement>) => {
     if (reduce || !ref.current) return;
     const r = ref.current.getBoundingClientRect();
@@ -25,9 +35,12 @@ function Tile({ tile, index }: { tile: WorkTile; index: number }) {
     mx.set(nx);
     my.set(ny);
   };
+  const onEnter = () => setHovering(true);
   const onLeave = () => {
     mx.set(0);
     my.set(0);
+    setHovering(false);
+    setFrame(0);
   };
 
   return (
@@ -37,6 +50,7 @@ function Tile({ tile, index }: { tile: WorkTile; index: number }) {
           ref={ref}
           className="hm-frame"
           onMouseMove={onMove}
+          onMouseEnter={onEnter}
           onMouseLeave={onLeave}
           style={{
             rotateX: useTransformDeg(rx, -4),
@@ -59,14 +73,25 @@ function Tile({ tile, index }: { tile: WorkTile; index: number }) {
               y: useTransformPx(iy, -10),
             }}
           >
-            <Image
-              src={tile.image}
-              alt={tile.imageAlt}
-              fill
-              sizes={tile.wide ? "(max-width: 900px) 100vw, 1240px" : "(max-width: 900px) 100vw, 620px"}
-              style={{ objectFit: "cover", objectPosition: tile.position ?? "50% 50%" }}
-              priority={index === 0}
-            />
+            {frames.map((src, k) => (
+              <Image
+                key={src}
+                src={src}
+                alt={k === 0 ? tile.imageAlt : ""}
+                fill
+                sizes={tile.wide ? "(max-width: 900px) 100vw, 1240px" : "(max-width: 900px) 100vw, 620px"}
+                style={{ objectFit: "cover", objectPosition: k === 0 ? tile.position ?? "50% 50%" : "50% 0%", opacity: k === frame ? 1 : 0, transition: "opacity .45s ease" }}
+                priority={index === 0 && k === 0}
+                loading={k === 0 ? undefined : "lazy"}
+              />
+            ))}
+            {frames.length > 1 && (
+              <span className="hm-frame-dots-nav" aria-hidden="true">
+                {frames.map((_, k) => (
+                  <i key={k} className={k === frame ? "is-on" : ""} />
+                ))}
+              </span>
+            )}
           </motion.div>
           <span className="hm-chip hm-chip--role">{tile.role}</span>
           <span className="hm-tile-go" aria-hidden="true">

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, animate } from "framer-motion";
+import { WORK } from "@/components/home/data";
 
 /**
  * StoryShell — the way-finding + reading-depth layer for every case study.
@@ -73,6 +74,7 @@ export default function StoryShell() {
   const [figs, setFigs] = useState<Fig[]>([]);
   const [open, setOpen] = useState<number | null>(null);
   const [tldrHead, setTldrHead] = useState<HTMLElement | null>(null);
+  const [nextCase, setNextCase] = useState<{ el: HTMLElement; cover: string; title: string } | null>(null);
   const rootRef = useRef<HTMLElement | null>(null);
 
   /* ---------- scan the page (in a frame callback), wire tilt/lightbox/count-up ---------- */
@@ -96,6 +98,15 @@ export default function StoryShell() {
       setChapters(ch);
       document.documentElement.style.setProperty("--story-chapters", String(ch.length || 1));
       setTldrHead(root.querySelector<HTMLElement>(".tldr-head"));
+
+      // next case: find its cover for the page-turn peek
+      const next = root.querySelector<HTMLAnchorElement>("a.next-cs");
+      if (next) {
+        const slug = (next.getAttribute("href") || "").replace(/^\//, "").split(/[?#]/)[0];
+        const w = WORK.find((t) => t.slug === slug);
+        const cover = w?.image || (slug === "amway-india" ? "/images/work/amway-india/app01.png" : "");
+        if (cover) setNextCase({ el: next, cover, title: w?.title || slug });
+      }
 
       // reading time
       const full = Math.max(1, Math.round(countWords(root) / WPM));
@@ -409,6 +420,16 @@ export default function StoryShell() {
             )
           )}
 
+      {/* Next case: cover peeks up from the page-turn block */}
+      {nextCase &&
+        createPortal(
+          <span className="next-peek" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={nextCase.cover} alt="" loading="lazy" />
+          </span>,
+          nextCase.el
+        )}
+
       {/* Lightbox */}
       {createPortal(
         <AnimatePresence>
@@ -441,6 +462,18 @@ export default function StoryShell() {
                   </span>
                 </figcaption>
               </motion.figure>
+              {figs.length > 1 && (
+                <ol className="lightbox-strip" onClick={(e) => e.stopPropagation()}>
+                  {figs.map((f, k) => (
+                    <li key={f.src + k}>
+                      <button type="button" className={k === open ? "is-on" : ""} onClick={() => setOpen(k)} aria-label={`Screenshot ${k + 1}: ${f.caption}`}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={f.src} alt="" loading="lazy" />
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              )}
               {figs.length > 1 && (
                 <>
                   <button

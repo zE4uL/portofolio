@@ -2041,3 +2041,66 @@ html[data-theme="dark"] .story-dock-mode:not(.is-skim), html[data-theme="dark"] 
   .cs-page .sec-head::after { transform: none; transition: none; }
   .cs-page :is(.iter-decision, .dec-lede, .decision-takeaway, .decision h3)::before { transform: none; transition: none; }
 }
+
+/* --------------------------------------------------------------------------
+   Enhancements: tile preview cycling, next-case peek, lightbox strip
+   -------------------------------------------------------------------------- */
+.hm-frame-dots-nav {
+  position: absolute; z-index: 2;
+  left: 50%; bottom: 14px; transform: translateX(-50%);
+  display: inline-flex; gap: 5px;
+  opacity: 0; transition: opacity .3s;
+}
+.hm-tile-link:hover .hm-frame-dots-nav { opacity: 1; }
+.hm-frame-dots-nav i { width: 14px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.35); transition: background .3s, width .3s var(--ease-out); }
+.hm-frame-dots-nav i.is-on { background: #f6f3ec; width: 22px; }
+@media (pointer: coarse) { .hm-frame-dots-nav { display: none; } }
+
+/* page turn: the next case's cover peeks from the bottom of the block and rises on hover */
+.cs-page .next-cs { position: relative; overflow: hidden; isolation: isolate; }
+.cs-page .next-cs > * { position: relative; z-index: 1; }
+.cs-page .next-peek {
+  position: absolute; z-index: 0;
+  left: 50%; bottom: -8%;
+  width: min(720px, 70%);
+  aspect-ratio: 16 / 9;
+  transform: translateX(-50%) translateY(78%) rotate(-2deg);
+  border-radius: 14px 14px 0 0;
+  overflow: hidden;
+  border: 1px solid var(--line-2);
+  box-shadow: var(--shadow-lg);
+  opacity: .9;
+  transition: transform .7s var(--ease-out), opacity .4s;
+  pointer-events: none;
+}
+.cs-page .next-peek img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.cs-page .next-cs:hover .next-peek { transform: translateX(-50%) translateY(52%) rotate(0deg); opacity: 1; }
+.cs-page .next-cs { padding-bottom: clamp(160px, 22vw, 280px); }
+@media (max-width: 720px) { .cs-page .next-peek { width: 86%; transform: translateX(-50%) translateY(70%) rotate(-1.5deg); } }
+@media (prefers-reduced-motion: reduce) { .cs-page .next-peek { transition: none; } }
+
+/* lightbox thumbnail strip */
+.lightbox-strip {
+  position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%);
+  z-index: 3;
+  display: flex; gap: 6px; list-style: none; margin: 0; padding: 6px;
+  max-width: min(92vw, 1100px); overflow-x: auto; scrollbar-width: none;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ink) 55%, transparent);
+  backdrop-filter: blur(10px);
+}
+.lightbox-strip::-webkit-scrollbar { display: none; }
+.lightbox-strip li { flex: 0 0 auto; }
+.lightbox-strip button {
+  display: block; width: 72px; height: 44px; border-radius: 6px; overflow: hidden;
+  opacity: .55; transform: scale(.96); cursor: pointer;
+  transition: opacity .25s, transform .25s var(--ease-out), box-shadow .25s;
+}
+.lightbox-strip button img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.lightbox-strip button:hover { opacity: .9; }
+.lightbox-strip button.is-on { opacity: 1; transform: scale(1); box-shadow: 0 0 0 2px var(--accent); }
+.lightbox-fig img { max-height: calc(100dvh - 210px); }
+@media (max-width: 720px) {
+  .lightbox-strip { display: none; }
+  .lightbox-fig img { max-height: calc(100dvh - 140px); }
+}
