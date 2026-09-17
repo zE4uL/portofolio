@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import CaseStudyChrome from "@/components/case-study/CaseStudyChrome";
-import { HeroSlabTrail, trailFromAssets } from "@/components/case-study/HeroSlabTrail";
+import { HeroDeck, deckFromAssets } from "@/components/case-study/HeroDeck";
+import Tldr from "@/components/case-study/Tldr";
 import { Slot } from "@/components/assets/Slot";
 import { gamificationAssets } from "./assets";
 
-const GAMI_TRAIL_IMAGES = trailFromAssets(gamificationAssets);
+const DECK_IMAGES = deckFromAssets(gamificationAssets, [["bsxQuests", "Quests on the launcher"], ["paymentsCashback", "Payments cashback"], ["nowggProfile", "now.gg profile, the nowBux home"], ["gameRoom", "Cloud GameRoom"], ["playpalMobile", "PlayPal Mobile"]]);
 
 type Surface = {
   no: string;
@@ -166,7 +166,6 @@ const EXTRAS: Surface[] = [
 ];
 
 export default function GamificationCaseStudy() {
-  useSmoothScroll();
 
   useEffect(() => {
     const prog = document.getElementById("scrollProg");
@@ -198,7 +197,7 @@ export default function GamificationCaseStudy() {
   }, []);
 
   return (
-    <div className="cs-gamification">
+    <div className="site cs-page cs-gamification">
       <div className="grain"></div>
 
       <CaseStudyChrome context="CASE STUDY · BEHAVIOR LOOPS · GAMIFICATION" />
@@ -264,7 +263,7 @@ export default function GamificationCaseStudy() {
 
         <div className="hero-slab">
           <div className="slab-grid"></div>
-          <HeroSlabTrail images={GAMI_TRAIL_IMAGES} />
+          <HeroDeck images={DECK_IMAGES} label="Gamification" />
           <div className="slab-corner tl">FIG. 01 / OVERVIEW</div>
           <div className="slab-corner tr">gamification · 8 surfaces · b2c</div>
           <div className="slab-corner bl">2020 — 2024</div>
@@ -274,6 +273,14 @@ export default function GamificationCaseStudy() {
           </div>
         </div>
       </section>
+
+      <Tldr
+        readMinutes={10}
+        problem={<>Players had no reason to come back between sessions, and publishers were buying installs that did not stick.</>}
+        role={<>Product Designer, later Senior, across Payments, Cloud and Mobile PMs, plus growth, LiveOps, graphics and anti-fraud partners.</>}
+        shipped={<>8 surfaces on one behaviour loop: Quests, cashback, receipt mini-games, LINE/Telegram bots, nowBux profile, PlayPal, GameRoom and Snake Planet.</>}
+        outcome={<><b>~$300K/month</b> in player IAP spend across the stack. Quests retired when the market pivoted from CPI to ROAS.</>}
+      />
 
       {/* § 00 — THE NUMBERS */}
       <section className="cs" id="stats" data-reveal>

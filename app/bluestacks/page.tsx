@@ -2,16 +2,15 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { Slot } from "@/components/assets/Slot";
-import { HeroSlabTrail, trailFromAssets } from "@/components/case-study/HeroSlabTrail";
+import { HeroDeck, deckFromAssets } from "@/components/case-study/HeroDeck";
+import Tldr from "@/components/case-study/Tldr";
 import CaseStudyChrome from "@/components/case-study/CaseStudyChrome";
 import { bluestacksAssets } from "./assets";
 
-const TRAIL_IMAGES = trailFromAssets(bluestacksAssets);
+const DECK_IMAGES = deckFromAssets(bluestacksAssets, [["bsxHero", "BlueStacks X, the cloud era"], ["paymentsDualTheme", "Payments SDK, dual theme"], ["consoleHero", "Console mode"], ["momentsGallery", "Moments, the seed of 6labs"], ["mobileHero", "BlueStacks Mobile"]]);
 
 export default function BluestacksCaseStudy() {
-  useSmoothScroll();
 
   useEffect(() => {
     const prog = document.getElementById("scrollProg");
@@ -43,7 +42,7 @@ export default function BluestacksCaseStudy() {
   }, []);
 
   return (
-    <div className="cs-bluestacks">
+    <div className="site cs-page cs-bluestacks">
       <div className="grain"></div>
 
       <CaseStudyChrome context="CASE STUDY · TENURE · BLUESTACKS" />
@@ -106,7 +105,7 @@ export default function BluestacksCaseStudy() {
 
         <div className="hero-slab">
           <div className="slab-grid"></div>
-          <HeroSlabTrail images={TRAIL_IMAGES} />
+          <HeroDeck images={DECK_IMAGES} label="BlueStacks" />
           <div className="slab-corner tl">FIG. 01 / OVERVIEW</div>
           <div className="slab-corner tr">bluestacks · b2c gaming</div>
           <div className="slab-corner bl">2021 — 2025</div>
@@ -116,6 +115,14 @@ export default function BluestacksCaseStudy() {
           </div>
         </div>
       </section>
+
+      <Tldr
+        readMinutes={12}
+        problem={<>The world&rsquo;s most-used Android emulator was moving to cloud, adding revenue surfaces and going mobile, with a two-designer team.</>}
+        role={<>Product Designer, promoted to Senior in March 2024. Solo from 2022, working with PMs, engineering leads and the SDK team.</>}
+        shipped={<>Ten surfaces: BSX, Console Mode, Game Browser, Payments SDK, Ads, Moments, Mobile and more, on one design system.</>}
+        outcome={<><b>500M+ users</b> across 200+ countries. Mobile at ~1M+ installs. Moments seeded what became 6labs.ai.</>}
+      />
 
       {/* TENURE FRAME — stats + map of the 10 surfaces */}
       <section className="cs" id="frame" data-reveal>
@@ -638,7 +645,7 @@ export default function BluestacksCaseStudy() {
               <span className="fig-cap-meta">2024 · BlueStacks Mobile</span>
               <span className="fig-cap-title">Three iterations</span>
             </div>
-            <span className="fig-cap-body">Alpha → public release → PlayPal-integrated. The mobile app's spine, three cuts.</span>
+            <span className="fig-cap-body">Alpha → public release → PlayPal-integrated. The mobile app&apos;s spine, three cuts.</span>
           </div>
         </div>
 

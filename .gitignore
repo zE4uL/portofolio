@@ -48,3 +48,7 @@ next-env.d.ts
 storybook-static
 
 .vercel
+
+# local logs
+.npm-ci.log
+.dev-server.log

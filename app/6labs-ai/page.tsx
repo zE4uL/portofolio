@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import CaseStudyChrome from "@/components/case-study/CaseStudyChrome";
-import { HeroSlabTrail, trailFromAssets } from "@/components/case-study/HeroSlabTrail";
+import { HeroDeck, deckFromAssets } from "@/components/case-study/HeroDeck";
+import Tldr from "@/components/case-study/Tldr";
 import { Slot } from "@/components/assets/Slot";
 import { sixLabsAiAssets } from "./assets";
 
-const SIXLABS_TRAIL_IMAGES = trailFromAssets(sixLabsAiAssets);
+const DECK_IMAGES = deckFromAssets(sixLabsAiAssets, [["agentSurface4up", "Four agents, one surface"], ["oracleQueryFlow", "Oracle: ask, get an answer with video proof"], ["iter2RadiologistOracle", "Radiologist + Oracle, iteration 2"], ["baristaSuggestionCard", "Barista suggests the next question"], ["guardianHeldBack", "Guardian, the agent we held back"]]);
 
 type Iteration = {
   no: string;
@@ -75,7 +75,6 @@ const ITERATIONS: Iteration[] = [
 ];
 
 export default function SixLabsCaseStudy() {
-  useSmoothScroll();
 
   useEffect(() => {
     const prog = document.getElementById("scrollProg");
@@ -107,7 +106,7 @@ export default function SixLabsCaseStudy() {
   }, []);
 
   return (
-    <div className="cs-6labs">
+    <div className="site cs-page cs-6labs">
       <div className="grain"></div>
 
       <CaseStudyChrome context="CASE STUDY · AI · 6LABS.AI" />
@@ -173,7 +172,7 @@ export default function SixLabsCaseStudy() {
 
         <div className="hero-slab">
           <div className="slab-grid"></div>
-          <HeroSlabTrail images={SIXLABS_TRAIL_IMAGES} />
+          <HeroDeck images={DECK_IMAGES} label="6labs.ai" />
           <div className="slab-corner tl">FIG. 01 / OVERVIEW</div>
           <div className="slab-corner tr">6labs.ai · ai platform · b2b</div>
           <div className="slab-corner bl">2025 — NOW</div>
@@ -183,6 +182,14 @@ export default function SixLabsCaseStudy() {
           </div>
         </div>
       </section>
+
+      <Tldr
+        readMinutes={9}
+        problem={<>Game studios paid twice to understand players: once to run playtests, again to have people watch the recordings. BlueStacks had millions of hours of real gameplay video nobody was mining.</>}
+        role={<>Sole designer, from whiteboard sketch to live pilot, with 2 PMs and a full dev + QA team.</>}
+        shipped={<>A 4-agent product (Oracle, Radiologist, Barista, Forecaster) that answers &ldquo;where are players getting stuck&rdquo; in seconds, with video as proof. One agent, Guardian, held back on purpose.</>}
+        outcome={<><b>12 studios</b> in active pilot across the US, Japan and Korea. Paying users, including a Free Fire&ndash;class title.</>}
+      />
 
       {/* § 00 — STATS */}
       <section className="cs" id="stats" data-reveal>

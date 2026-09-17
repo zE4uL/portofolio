@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import CaseStudyChrome from "@/components/case-study/CaseStudyChrome";
-import { HeroSlabTrail, trailFromAssets } from "@/components/case-study/HeroSlabTrail";
+import { HeroDeck, deckFromAssets } from "@/components/case-study/HeroDeck";
+import Tldr from "@/components/case-study/Tldr";
 import { Slot } from "@/components/assets/Slot";
 import { aiNativeWorkflowAssets } from "./assets";
 
-const TRAIL_IMAGES = trailFromAssets(aiNativeWorkflowAssets);
+const DECK_IMAGES = deckFromAssets(aiNativeWorkflowAssets, [["workshopArtifact", "The internal pitch: from Figma to code"], ["forgeScreenshot", "/forge: Storybook to Figma screens"], ["baristaFigmaToCode", "Barista, Figma to code"], ["baristaCodeToFrontend", "Barista, code to shipped frontend"], ["tetherScreenshot", "Tether: Figma to code traceability"]]);
 
 type Pillar = { tag: string; name: string; line: string };
 
@@ -51,7 +51,6 @@ const PLUGINS: Tool[] = [
 ];
 
 export default function AiNativeWorkflowCaseStudy() {
-  useSmoothScroll();
 
   useEffect(() => {
     const prog = document.getElementById("scrollProg");
@@ -83,7 +82,7 @@ export default function AiNativeWorkflowCaseStudy() {
   }, []);
 
   return (
-    <div className="cs-workflow">
+    <div className="site cs-page cs-workflow">
       <div className="grain"></div>
 
       <CaseStudyChrome context="CASE STUDY · WORKFLOW · AI-NATIVE" />
@@ -149,7 +148,7 @@ export default function AiNativeWorkflowCaseStudy() {
 
         <div className="hero-slab">
           <div className="slab-grid"></div>
-          <HeroSlabTrail images={TRAIL_IMAGES} />
+          <HeroDeck images={DECK_IMAGES} label="AI-native workflow" />
           <div className="slab-corner tl">FIG. 01 / THE LOOP</div>
           <div className="slab-corner tr">figma ↔ code · round-trip</div>
           <div className="slab-corner bl">2025 — NOW</div>
@@ -159,6 +158,14 @@ export default function AiNativeWorkflowCaseStudy() {
           </div>
         </div>
       </section>
+
+      <Tldr
+        readMinutes={8}
+        problem={<>Figma-to-code handoff was the slowest loop on 6labs. Designs drifted from the build and every screen was effectively made twice.</>}
+        role={<>Built solo, end to end, then taught to 6labs design, PM, dev and QA in workshops rather than handed off.</>}
+        shipped={<>4 Claude Code skills, 3 Figma plugins and 3 internal workshops, with Storybook as the single source of truth for components.</>}
+        outcome={<><b>10 people</b> on the round trip. It is the team default, and it is the system that shipped 6labs.ai.</>}
+      />
 
       {/* § 00 — STATS */}
       <section className="cs" id="stats" data-reveal>

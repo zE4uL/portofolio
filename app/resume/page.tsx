@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import styles from "./resume.module.css";
+import PageChrome from "@/components/site/PageChrome";
 
 export const metadata: Metadata = {
   title: "Ziaul Islam — Resume",
@@ -9,6 +10,17 @@ export const metadata: Metadata = {
 
 export default function ResumePage() {
   return (
+    <div className="site resume-shell">
+      <PageChrome
+        page="resume"
+        backToTop={false}
+        rightSlot={
+          <a href="/cv.pdf" download className="hm-btn hm-btn--primary hm-btn--sm">
+            Download PDF ↓
+          </a>
+        }
+      />
+      <p className="resume-hint">A4 · also available as a <a href="/cv.pdf" download>PDF</a> · last updated 2026</p>
     <div className={styles.page}>
       <header className={styles.header}>
         <div>
@@ -146,6 +158,7 @@ export default function ResumePage() {
           </div>
         </aside>
       </main>
+    </div>
     </div>
   );
 }

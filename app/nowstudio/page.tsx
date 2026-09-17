@@ -2,16 +2,15 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { Slot } from "@/components/assets/Slot";
-import { HeroSlabTrail, trailFromAssets } from "@/components/case-study/HeroSlabTrail";
+import { HeroDeck, deckFromAssets } from "@/components/case-study/HeroDeck";
+import Tldr from "@/components/case-study/Tldr";
 import CaseStudyChrome from "@/components/case-study/CaseStudyChrome";
 import { nowstudioAssets } from "./assets";
 
-const NOWSTUDIO_TRAIL_IMAGES = trailFromAssets(nowstudioAssets);
+const DECK_IMAGES = deckFromAssets(nowstudioAssets, [["v3Shipped", "v3: one dashboard, six stores"], ["dashboard", "The dashboard"], ["analytics", "Analytics devs never had"], ["rbac", "Roles and permissions"], ["v0Inherited", "v0, what I inherited"]]);
 
 export default function NowStudioCaseStudy() {
-  useSmoothScroll();
 
   useEffect(() => {
     // Scroll progress bar
@@ -45,7 +44,7 @@ export default function NowStudioCaseStudy() {
   }, []);
 
   return (
-    <div className="cs-nowstudio">
+    <div className="site cs-page cs-nowstudio">
       <div className="grain"></div>
 
       <CaseStudyChrome
@@ -122,7 +121,7 @@ export default function NowStudioCaseStudy() {
 
         <div className="hero-slab">
           <div className="slab-grid"></div>
-          <HeroSlabTrail images={NOWSTUDIO_TRAIL_IMAGES} />
+          <HeroDeck images={DECK_IMAGES} label="nowStudio" />
           <div className="slab-corner tl">FIG. 01 / OVERVIEW</div>
           <div className="slab-corner tr">studio.now.gg</div>
           <div className="slab-corner bl">DASHBOARD · v3</div>
@@ -132,6 +131,14 @@ export default function NowStudioCaseStudy() {
           </div>
         </div>
       </section>
+
+      <Tldr
+        readMinutes={11}
+        problem={<>now.gg&rsquo;s cloud needed games at scale, but our team loaded them one at a time. Devs had no self-serve way to publish, test or get paid.</>}
+        role={<>Lead product designer, 2022 to now. Co-led v1 with a peer, solo from v2, PM-led roadmap, with front, back and SDK engineering leads.</>}
+        shipped={<>Three overhauls: a self-serve bridge, a 5-bucket publishing surface, then a multi-store dashboard with payments, analytics and RBAC.</>}
+        outcome={<><b>6 storefronts</b> from one upload. 60+ studios and 100+ titles live, 7,000+ devs. Time to publish went from 4&ndash;5 days to one sitting.</>}
+      />
 
       {/* §00 — STATS */}
       <section className="cs" id="stats" data-reveal>

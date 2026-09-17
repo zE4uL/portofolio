@@ -1,5 +1,5 @@
-import BrutalistHome from "@/components/brutalist/BrutalistHome";
+import HomePage from "@/components/home/HomePage";
 
 export default function Home() {
-  return <BrutalistHome />;
+  return <HomePage />;
 }

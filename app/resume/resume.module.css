@@ -3,7 +3,7 @@
   --r-ink-2: #3a3f47;
   --r-muted: #6b7280;
   --r-line: #e6e6e6;
-  --r-accent: #1f6feb;
+  --r-accent: #2f6b4f;
   --r-band: #f3f4f6;
 }
 
@@ -14,7 +14,10 @@
   padding: 0;
   background: #ffffff;
   color: var(--r-ink);
-  font-family: var(--font-sans), -apple-system, system-ui, sans-serif;
+  box-shadow: 0 2px 4px rgba(20,20,20,.06), 0 40px 80px -30px rgba(20,20,20,.35);
+  border-radius: 6px;
+  overflow: hidden;
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
   font-size: 9.25pt;
   line-height: 1.38;
   box-sizing: border-box;
@@ -307,4 +310,9 @@
   .page {
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
   }
+}
+
+
+@media print {
+  .page { box-shadow: none; border-radius: 0; }
 }

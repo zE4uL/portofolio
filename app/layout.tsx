@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import { sans, mono, serif } from "@/lib/fonts";
+import { sans, mono, serif, display } from "@/lib/fonts";
+import { Analytics } from "@vercel/analytics/next";
+import { THEME_BOOT } from "@/components/theme/store";
+import "@/components/home/home.css";
 import "./globals.css";
-import MobileNotice from "@/components/layout/MobileNotice";
 
 const SITE_URL = "https://ziaulislam.me";
 const DESCRIPTION =
@@ -97,9 +99,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${mono.variable} ${serif.variable}`}
+      className={`${sans.variable} ${mono.variable} ${serif.variable} ${display.variable}`}
+      suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
@@ -111,7 +115,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
-        <MobileNotice />
+        <Analytics />
       </body>
     </html>
   );

@@ -2,16 +2,15 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { Slot } from "@/components/assets/Slot";
-import { HeroSlabTrail, trailFromAssets } from "@/components/case-study/HeroSlabTrail";
+import { HeroDeck, deckFromAssets } from "@/components/case-study/HeroDeck";
+import Tldr from "@/components/case-study/Tldr";
 import CaseStudyChrome from "@/components/case-study/CaseStudyChrome";
 import { floatAssets } from "./assets";
 
-const FLOAT_TRAIL_IMAGES = trailFromAssets(floatAssets);
+const DECK_IMAGES = deckFromAssets(floatAssets, [["apparatusShot", "Apparatus, the parent library"], ["tokenSheet", "About 100 tokens, pre-Variables"], ["buttonMatrix", "Button matrix"], ["themeSplit01", "One component, four themes"], ["bluePrintDocs", "Blueprint docs"]]);
 
 export default function FloatCaseStudy() {
-  useSmoothScroll();
 
   useEffect(() => {
     const prog = document.getElementById("scrollProg");
@@ -43,7 +42,7 @@ export default function FloatCaseStudy() {
   }, []);
 
   return (
-    <div className="cs-float">
+    <div className="site cs-page cs-float">
       <div className="grain"></div>
 
       <CaseStudyChrome
@@ -121,7 +120,7 @@ export default function FloatCaseStudy() {
 
         <div className="hero-slab">
           <div className="slab-grid"></div>
-          <HeroSlabTrail images={FLOAT_TRAIL_IMAGES} />
+          <HeroDeck images={DECK_IMAGES} label="Float" />
           <div className="slab-corner tl">FIG. 01 / OVERVIEW</div>
           <div className="slab-corner tr">figma · float.library</div>
           <div className="slab-corner bl">BASE FLOAT · v1</div>
@@ -131,6 +130,14 @@ export default function FloatCaseStudy() {
           </div>
         </div>
       </section>
+
+      <Tldr
+        readMinutes={9}
+        problem={<>Four products at BlueStacks / now.gg were drifting apart visually, and every new surface restarted from scratch.</>}
+        role={<>Lead and sole DS designer. 3 of 4 child libraries shipped solo. Governance by call with the Principal Designer and product leads.</>}
+        shipped={<>One parent library plus four children: about 100 tokens, 100+ icons, 200+ components and blueprint docs.</>}
+        outcome={<>Consumed by <b>5 designers across 4 products</b>. A new product surface can be designed in 2 days.</>}
+      />
 
       {/* CONTEXT / BRIEF */}
       <section className="cs" id="context" data-reveal>

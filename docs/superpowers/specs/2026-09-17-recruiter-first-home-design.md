@@ -1,0 +1,73 @@
+# Recruiter-first home + case study hero — design spec
+
+Date: 2026-09-17 · Branch: `feat/recruiter-first-home`
+
+## Why
+
+The live site (ziaulislam.me) audit on 2026-09-17 found the content strong and the wrapper hurting it:
+zero images on the home page, a 22,000px scroll, a blank white viewport mid-page, hover-gated case
+study heroes, a "use desktop" banner on phones, a rotating letter-split headline, hidden nav, home
+timeline dates that contradict the resume, and no analytics. Recruiters give a portfolio 10–15 s.
+
+## Concept — "Live components"
+
+The recruiter handles the designer's actual components. Every micro-interaction on the home page is
+a real UI component (toggle, slider, segmented control, chips, buttons, counters) doing something
+delightful, which backs the claim "I design AI products and the design systems that ship them."
+Interactions add to the information, never gate it. Everything a recruiter needs is visible with
+zero hover, zero scroll-jacking, on a phone.
+
+## Visual system (home)
+
+- Light warm paper by default (`#F6F3EC`), ink `#141414`. Dark theme (`#0E0E0E` / `#F3F0E8`) via the
+  inline hero toggle, persisted in `localStorage`, honoured `prefers-color-scheme` on first visit.
+- Accent: deep sage `#2F6B4F` on light, `#8CC6A3` on dark (continuity with case study sage).
+  Sticker yellow `#F6D35B` for playful chips only.
+- Type: Space Grotesk (UI + headings), Instrument Serif italic (emphasis), JetBrains Mono (labels).
+  Body ≥ 16px, labels ≥ 12px. No letter-split headlines; one fixed headline.
+- Motion: springs via Framer Motion; every effect gated by `prefers-reduced-motion`.
+
+## Home page — sections (≤ 6 viewports desktop)
+
+1. **Nav** (sticky 64px) — logo + name · segmented control `Work · About · Contact` with a sliding
+   active pill driven by scroll-spy · `Resume` ghost button · mini theme toggle. Mobile: logo, Resume,
+   menu sheet.
+2. **Hero** — status chip (live dot) "Open to Senior / Lead roles · Delhi NCR · live IST clock".
+   Headline: *"I design AI products and the design systems that ship them."* Inline live parts:
+   avatar chip (tilts on hover), a real toggle after "ship" that flips the theme, a `since 2019` pill
+   that counts up to the current year when in view. Sub-line: role, company, 6labs.ai, 7 years,
+   ~30 shipped. CTAs: **See the work** (primary, magnetic), Resume, Email (copies address).
+   Proof strip: 4 count-up stat tiles (7 yrs · ~30 shipped · 12 studios paying · 7K+ devs), each
+   linking to its source case.
+3. **Work** — 6 tiles, 2-col grid, first spans full width. Tile = real screenshot in a thin
+   browser frame, role + year chips on the frame, title, one-liner, metric sticker. Hover: image
+   parallax follows cursor, sticker rotates in, arrow fills. Mobile: 1-col, static, all info shown.
+   Order: 6labs.ai, nowStudio, Float, BlueStacks, Gamification, AI-native workflow.
+   Amway India becomes a one-line "Earlier" row under the grid.
+4. **How I work** — 3 cards with CSS-only live demos: metric bar fills (Metric before screen),
+   token swatches recolour a mini button (System before screens), caret types a command
+   (Prototype is the spec). Copy short; no combative lines.
+5. **Timeline slider** — a real range input with 5 stops from the resume: 2019 Alpha Agency ·
+   2020 Ikokas · 2020–21 Amway India · 2021 BlueStacks Product Designer · 2024 Senior → 2025 6labs
+   lead. Card updates with role, company, highlights. Auto-advances until touched.
+6. **About strip** — photo (tilts), three sentences, draggable skill chips with spring return,
+   off-duty line, link to /about.
+7. **Contact** — "Let's build something useful." Email button copies and morphs to "Copied".
+   LinkedIn, CV (PDF), phone. Footer: designed in Figma, prototyped in code, no cookies.
+
+## Case study pages (all 7)
+
+- `HeroDeck` replaces `HeroSlabTrail`: a visible fanned stack of 3–5 curated screenshots, front one
+  crisp. Hover tilts in 3D toward the cursor, click/tap cycles, dot indicator. Works on touch.
+- `Tldr` card inserted right after the hero: Problem · My role & team · Shipped · Outcome, plus
+  read time. Copy derived from each page's existing meta, role, and stats.
+- Meta strip legibility: labels 12px, values 15px.
+
+## Global
+
+- Remove `MobileNotice`. Add Vercel Analytics (cookieless). Home dates match `resume.md`.
+- Old home (`BrutalistHome`) kept in repo, no longer rendered.
+
+## Out of scope
+
+Rewriting case study bodies; the About page; Figma source (code-first prototype, Figma later).

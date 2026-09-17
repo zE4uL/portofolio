@@ -1,4 +1,4 @@
-import { Space_Grotesk, JetBrains_Mono, Instrument_Serif } from "next/font/google";
+import { Space_Grotesk, JetBrains_Mono, Instrument_Serif, Bricolage_Grotesque } from "next/font/google";
 
 export const sans = Space_Grotesk({
   subsets: ["latin"],
@@ -19,5 +19,14 @@ export const serif = Instrument_Serif({
   variable: "--font-serif",
   weight: "400",
   style: ["normal", "italic"],
+  display: "swap",
+});
+
+// Home page display face — variable, with optical size + width axes.
+export const display = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: "variable",
+  axes: ["opsz", "wdth"],
+  variable: "--font-display",
   display: "swap",
 });

@@ -2,19 +2,18 @@
 
 import Link from "next/link";
 import { useEffect } from "react";
-import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 import { Slot } from "@/components/assets/Slot";
-import { HeroSlabTrail, trailFromAssets } from "@/components/case-study/HeroSlabTrail";
+import { HeroDeck, deckFromAssets } from "@/components/case-study/HeroDeck";
+import Tldr from "@/components/case-study/Tldr";
 import CaseStudyChrome from "@/components/case-study/CaseStudyChrome";
 import { amwayAssets } from "./assets";
 
-const TRAIL_IMAGES = trailFromAssets(amwayAssets);
+const DECK_IMAGES = deckFromAssets(amwayAssets, [["appShot01", "Seller app"], ["webShot01", "Retail web"], ["dsShot01", "Shared design system"], ["appShot02", "App flows"], ["webShot02", "Web flows"]]);
 
 const BEHANCE_URL =
   "https://www.behance.net/gallery/121037207/E-commerce-platform-UX-case-study?utm_source=portfolio&utm_medium=case-study";
 
 export default function AmwayIndiaCaseStudy() {
-  useSmoothScroll();
 
   useEffect(() => {
     const prog = document.getElementById("scrollProg");
@@ -46,7 +45,7 @@ export default function AmwayIndiaCaseStudy() {
   }, []);
 
   return (
-    <div className="cs-amway">
+    <div className="site cs-page cs-amway">
       <div className="grain"></div>
 
       <CaseStudyChrome
@@ -129,7 +128,7 @@ export default function AmwayIndiaCaseStudy() {
 
         <div className="hero-slab">
           <div className="slab-grid"></div>
-          <HeroSlabTrail images={TRAIL_IMAGES} />
+          <HeroDeck images={DECK_IMAGES} label="Amway India" />
           <div className="slab-corner tl">FIG. 01 / OVERVIEW</div>
           <div className="slab-corner tr">amway india · b2c</div>
           <div className="slab-corner bl">2020 — 2021</div>
@@ -139,6 +138,14 @@ export default function AmwayIndiaCaseStudy() {
           </div>
         </div>
       </section>
+
+      <Tldr
+        readMinutes={6}
+        problem={<>Amway India&rsquo;s app and website served sellers and buyers in two different visual languages, with no shared system between them.</>}
+        role={<>Contract product designer on a 2-designer pod. Led the design system and shared app + web screens with one co-designer.</>}
+        shipped={<>Redesigned app and web flows on a shared design system aligned to Amway&rsquo;s global brand guidelines.</>}
+        outcome={<>Rolled off mid-rollout, so <b>shipped in part</b>. Long-form research and personas live on Behance.</>}
+      />
 
       {/* CONTEXT */}
       <section className="cs" id="context" data-reveal>

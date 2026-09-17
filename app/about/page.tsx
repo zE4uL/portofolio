@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import AboutPage from "@/components/about/AboutPage";
+import AboutV2 from "@/components/about/AboutV2";
 
 export const metadata: Metadata = {
   title: "About — Ziaul Islam",
-  description: "Senior Product Designer, Delhi NCR. Currently at BlueStacks / 6labs.ai.",
+  description: "Senior Product Designer, Delhi NCR. Currently at BlueStacks / 6labs.ai. How I work, what I do off duty, and the career so far.",
 };
 
 export default function Page() {
-  return <AboutPage />;
+  return <AboutV2 />;
 }
