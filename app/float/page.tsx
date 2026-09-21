@@ -594,7 +594,7 @@ export default function FloatCaseStudy() {
           num="§06"
           ttl={<><em>Outcomes,</em> not outputs.</>}
           tag="Three years in"
-          deck={<>Consumed by 5 designers across 4 products; <b>3 of 4</b> children shipped solo, the fourth built by a teammate from the walkthrough; Gameroom designed in two days.</>}
+          deck={<>Consumed by 5 designers across 4 products; <b>3 of 4</b> children shipped solo, the fourth built by a teammate; Gameroom designed in two days.</>}
         />
 
         <div className="metrics">

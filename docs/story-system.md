@@ -82,3 +82,6 @@ npx eslint app/<slug>/page.tsx
 
 Then read the page in Skim: does it make sense with only the surviving text? Count the words. Check the
 rail markers, and that every screenshot opens in the lightbox with a human caption.
+
+Addendum: `Compare` accepts `beforeMark` / `afterMark` (defaults `×` / `→`). Use neutral marks such as `◇` / `◆`
+when the pair is a staged progression rather than a killed vs shipped decision.

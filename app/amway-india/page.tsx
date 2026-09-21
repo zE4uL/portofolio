@@ -349,7 +349,7 @@ export default function AmwayIndiaCaseStudy() {
           num="§06"
           ttl={<>Why this <em>still earns a spot.</em></>}
           tag="Honest self-review"
-          deck={<>A 2020 contract, three years before Float — I <b>rolled off mid-rollout</b>, so this chapter is what it proves and what I&rsquo;d push harder on next time.</>}
+          deck={<>A 2020 contract, three years before Float — I <b>rolled off mid-rollout</b>, so this chapter is what it proved and what I&rsquo;d push harder on.</>}
         />
 
         <div>
