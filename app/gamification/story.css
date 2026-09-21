@@ -1,0 +1,75 @@
+/* --------------------------------------------------------------------------
+   Gamification — story-system page CSS. Scoped under .cs-gamification.
+   Only layout glue for the Skim/Full hooks; colours, fonts and spacing reuse
+   the page's existing tokens.
+   -------------------------------------------------------------------------- */
+
+/* §01 · surface index — the eight surfaces as one scannable strip */
+.cs-gamification .surface-index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 20px;
+  margin: 0 0 48px;
+}
+.cs-gamification .surface-tile {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.cs-gamification .surface-tile .slot {
+  width: 100%;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.cs-gamification .surface-tile figcaption {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  min-width: 0;
+}
+.cs-gamification .surface-tile-no {
+  font-family: var(--font-jetbrains);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  flex: none;
+}
+.cs-gamification .surface-tile-name {
+  font-family: var(--font-grotesk);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  min-width: 0;
+}
+
+/* §03 / §06 · Skim scrubbers stand in for the iteration stacks */
+.cs-gamification .skim-flow { margin: 0 0 40px; }
+
+/* §07 · reflection opener — intro text beside the Quests plate */
+.cs-gamification .reflect-open {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+  margin-bottom: 48px;
+}
+.cs-gamification .reflect-open .ctx-lede { margin-bottom: 0 !important; }
+.cs-gamification .reflect-open .slot { width: 100%; border: 1px solid var(--line); }
+.cs-gamification[data-mode="skim"] .reflect-open { grid-template-columns: minmax(0, 1fr); }
+
+/* §07 · reflect item: title stays visible in Skim, only the body folds */
+.cs-gamification .reflect-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .cs-gamification .surface-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-gamification .reflect-open { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+}

@@ -1,10 +1,13 @@
-﻿"use client";
+"use client";
 
+import "./story.css";
 import Link from "next/link";
 import { useEffect } from "react";
 import CaseStudyChrome from "@/components/case-study/CaseStudyChrome";
 import { HeroDeck, deckFromAssets } from "@/components/case-study/HeroDeck";
 import Tldr from "@/components/case-study/Tldr";
+import SecHead from "@/components/case-study/SecHead";
+import FlowScrubber, { type ScrubStep } from "@/components/case-study/FlowScrubber";
 import { Slot } from "@/components/assets/Slot";
 import { sixLabsAiAssets } from "./assets";
 
@@ -73,6 +76,12 @@ const ITERATIONS: Iteration[] = [
     slotId: "iter3Barista",
   },
 ];
+
+/* Skim-mode scrubber steps: same assets as the iteration stack, the decision line as the note. */
+const ITER_STEPS: ScrubStep[] = ITERATIONS.flatMap((it) => {
+  const entry = sixLabsAiAssets[it.slotId];
+  return entry ? [{ src: entry.src, title: `Iteration ${it.no} — ${it.name}`, note: it.decision }] : [];
+});
 
 export default function SixLabsCaseStudy() {
 
@@ -193,11 +202,12 @@ export default function SixLabsCaseStudy() {
 
       {/* § 00 — STATS */}
       <section className="cs" id="stats" data-reveal>
-        <div className="sec-head">
-          <span className="num">§00</span>
-          <span className="ttl">Where it stands, <em>today.</em></span>
-          <span>pilot · 2026 Q2</span>
-        </div>
+        <SecHead
+          num="§00"
+          ttl={<>Where it stands, <em>today.</em></>}
+          tag="pilot · 2026 Q2"
+          deck={<><b>12 studios</b> in paid pilot across the US, Japan and Korea; four agents live, Guardian held back on purpose.</>}
+        />
 
         <div className="stats-grid">
           <div className="stat-block">
@@ -220,45 +230,52 @@ export default function SixLabsCaseStudy() {
 
       {/* § 01 — THE SETUP */}
       <section className="cs inv" id="setup" data-reveal>
-        <div className="sec-head">
-          <span className="num">§01</span>
-          <span className="ttl">The goldmine sitting in <em>plain sight.</em></span>
-          <span>setup</span>
+        <SecHead
+          num="§01"
+          ttl={<>The goldmine sitting in <em>plain sight.</em></>}
+          tag="setup"
+          deck={<>BlueStacks&apos; AI Highlights had captured <b>millions of hours</b> of real player sessions while studios still paid people to watch playtest recordings.</>}
+        />
+
+        {/* Ledes share one parent so the first stays visible in Skim; the rest fold. */}
+        <div className="ctx-ledes">
+          <p className="ctx-lede" style={{ maxWidth: "72ch", marginBottom: 20 }}>
+            BlueStacks had been capturing real gameplay video at scale through <b>AI Highlights</b> inside the App Player. A constantly growing corpus of unprompted, real-player sessions across hundreds of titles.
+          </p>
+
+          <p className="ctx-lede" data-read-only style={{ maxWidth: "72ch", marginBottom: 20 }}>
+            Game devs&apos; status quo for understanding their own players had not changed: schedule playtests, watch hours of recordings, write notes. Slow. Biased. Small-N.
+          </p>
+
+          <p className="ctx-lede" data-read-only style={{ maxWidth: "72ch", marginBottom: 20 }}>
+            Mid-2024 onwards, AI productivity tools were reshaping every adjacent industry. Every dev tooling roadmap had an AI line item.
+          </p>
+
+          <p className="ctx-lede" data-read-only style={{ maxWidth: "72ch", marginBottom: 32 }}>
+            Internal read at BlueStacks: <em>we&apos;re sitting on a goldmine devs would pay for.</em> Leadership assigned the work. I was the sole designer.
+          </p>
         </div>
 
-        <p className="ctx-lede" style={{ maxWidth: "72ch", marginBottom: 20 }}>
-          BlueStacks had been capturing real gameplay video at scale through <b>AI Highlights</b> inside the App Player. A constantly growing corpus of unprompted, real-player sessions across hundreds of titles.
-        </p>
-
-        <p className="ctx-lede" style={{ maxWidth: "72ch", marginBottom: 20 }}>
-          Game devs&apos; status quo for understanding their own players had not changed: schedule playtests, watch hours of recordings, write notes. Slow. Biased. Small-N.
-        </p>
-
-        <p className="ctx-lede" style={{ maxWidth: "72ch", marginBottom: 20 }}>
-          Mid-2024 onwards, AI productivity tools were reshaping every adjacent industry. Every dev tooling roadmap had an AI line item.
-        </p>
-
-        <p className="ctx-lede" style={{ maxWidth: "72ch", marginBottom: 32 }}>
-          Internal read at BlueStacks: <em>we&apos;re sitting on a goldmine devs would pay for.</em> Leadership assigned the work. I was the sole designer.
-        </p>
-
-        <Slot id="aiHighlightsCorpus" project="6labs-ai" entry={sixLabsAiAssets.aiHighlightsCorpus} aspect="21:9">
-          <div className="placeholder-grid-bg"></div>
-          <div className="placeholder-tag">FIG. 02</div>
-          <div className="placeholder-label">AI Highlights — the corpus 6labs.ai sits on</div>
-          <div className="placeholder-status">DROP IMAGE HERE</div>
-        </Slot>
+        <div data-caption="AI Highlights in the BlueStacks App Player — the gameplay corpus 6labs.ai sits on">
+          <Slot id="aiHighlightsCorpus" project="6labs-ai" entry={sixLabsAiAssets.aiHighlightsCorpus} aspect="21:9">
+            <div className="placeholder-grid-bg"></div>
+            <div className="placeholder-tag">FIG. 02</div>
+            <div className="placeholder-label">AI Highlights — the corpus 6labs.ai sits on</div>
+            <div className="placeholder-status">DROP IMAGE HERE</div>
+          </Slot>
+        </div>
       </section>
 
       {/* § 02 — THE FRAMING */}
       <section className="cs" id="framing" data-reveal>
-        <div className="sec-head">
-          <span className="num">§02</span>
-          <span className="ttl">Making the bet a <em>real product.</em></span>
-          <span>framing</span>
-        </div>
+        <SecHead
+          num="§02"
+          ttl={<>Making the bet a <em>real product.</em></>}
+          tag="framing"
+          deck={<>Leadership&apos;s bet became a product through three questions and <b>two constraints</b>: every insight traceable to real video, usable on day one.</>}
+        />
 
-        <p className="ctx-lede" style={{ maxWidth: "72ch", marginBottom: 28 }}>
+        <p className="ctx-lede" data-read-only style={{ maxWidth: "72ch", marginBottom: 28 }}>
           Leadership had the idea: an AI platform trained on our gameplay corpus, giving devs superpowers in player understanding. My job was to translate that into a product. Three sub-questions had to be answered before any UI got drawn.
         </p>
 
@@ -266,21 +283,21 @@ export default function SixLabsCaseStudy() {
           <div className="framing-block">
             <div className="framing-tag">Q1 · CAPABILITY CEILING</div>
             <h4 className="framing-head">What insights can this data <em>actually</em> surface?</h4>
-            <p>What can the model reliably extract from raw gameplay video — and what&apos;s a stretch?</p>
+            <p data-read-only>What can the model reliably extract from raw gameplay video — and what&apos;s a stretch?</p>
           </div>
           <div className="framing-block">
             <div className="framing-tag">Q2 · VALUE FLOOR</div>
             <h4 className="framing-head">Which of those would change a dev&apos;s <em>work?</em></h4>
-            <p>An impressive insight that doesn&apos;t change a roadmap is just a parlor trick.</p>
+            <p data-read-only>An impressive insight that doesn&apos;t change a roadmap is just a parlor trick.</p>
           </div>
           <div className="framing-block">
             <div className="framing-tag">Q3 · ACCESS</div>
             <h4 className="framing-head">How does a dev <em>reach</em> those insights?</h4>
-            <p>Without being a data scientist. Without writing SQL. Without learning a new craft.</p>
+            <p data-read-only>Without being a data scientist. Without writing SQL. Without learning a new craft.</p>
           </div>
         </div>
 
-        <p className="ctx-lede" style={{ maxWidth: "72ch", marginTop: 36, marginBottom: 16 }}>
+        <p className="ctx-lede" data-read-only style={{ maxWidth: "72ch", marginTop: 36, marginBottom: 16 }}>
           Two constraints I set early to keep the work meaningful, not just impressive:
         </p>
 
@@ -293,24 +310,30 @@ export default function SixLabsCaseStudy() {
           </li>
         </ul>
 
-        <p className="ctx-lede" style={{ maxWidth: "72ch", marginTop: 24 }}>
+        <p className="ctx-lede" data-read-only style={{ maxWidth: "72ch", marginTop: 24 }}>
           These two constraints ended up shaping every iteration that followed.
         </p>
       </section>
 
       {/* § 03 — THE DESIGN MOVES (3 ITERATIONS) */}
       <section className="cs inv" id="iterations" data-reveal>
-        <div className="sec-head">
-          <span className="num">§03</span>
-          <span className="ttl">Three iterations, one held <em>back.</em></span>
-          <span>the design moves</span>
-        </div>
+        <SecHead
+          num="§03"
+          ttl={<>Three iterations, one held <em>back.</em></>}
+          tag="the design moves"
+          deck={<><b>Three iterations</b>: filtered video, then two agents behind a plain-language box, then Barista to propose the question devs didn&apos;t know to ask.</>}
+        />
 
-        <p className="ctx-lede" style={{ maxWidth: "72ch", marginBottom: 40 }}>
+        <p className="ctx-lede" data-read-only style={{ maxWidth: "72ch", marginBottom: 40 }}>
           The product evolved across three iterations, each driven by what we learned from the previous one. A fifth agent exists but didn&apos;t ship — and that decision matters as much as the ones that did.
         </p>
 
-        <div className="iter-stack">
+        {/* Skim: the three iterations as one scrubber; the decision line rides under each step. */}
+        <div className="iter-scrub" data-skim-only data-caption="Three iterations — filtered video, two agents behind a plain-language box, Barista as the on-ramp">
+          <FlowScrubber title="Three iterations, one frame" steps={ITER_STEPS} aspect="21 / 9" />
+        </div>
+
+        <div className="iter-stack" data-full-only>
           {ITERATIONS.map((it) => (
             <article key={it.no} className="iter-card">
               <header className="iter-head">
@@ -318,12 +341,14 @@ export default function SixLabsCaseStudy() {
                 <span className="iter-tag">{it.tag}</span>
               </header>
               <h3 className="iter-name">{it.name}</h3>
-              <Slot id={it.slotId} project="6labs-ai" entry={sixLabsAiAssets[it.slotId]} aspect="21:9" className="placeholder-iter">
-                <div className="placeholder-grid-bg"></div>
-                <div className="placeholder-tag">{it.figTag}</div>
-                <div className="placeholder-label">{it.figLabel}</div>
-                <div className="placeholder-status">DROP IMAGE HERE</div>
-              </Slot>
+              <div data-caption={`Iteration ${it.no}: ${it.figLabel}`}>
+                <Slot id={it.slotId} project="6labs-ai" entry={sixLabsAiAssets[it.slotId]} aspect="21:9" className="placeholder-iter">
+                  <div className="placeholder-grid-bg"></div>
+                  <div className="placeholder-tag">{it.figTag}</div>
+                  <div className="placeholder-label">{it.figLabel}</div>
+                  <div className="placeholder-status">DROP IMAGE HERE</div>
+                </Slot>
+              </div>
               <div className="iter-body">
                 <div className="iter-row">
                   <div className="iter-label">The dev problem</div>
@@ -346,27 +371,33 @@ export default function SixLabsCaseStudy() {
           ))}
         </div>
 
-        {/* GUARDIAN — held back */}
+        {/* GUARDIAN — held back. A decision beat: the one-line takeaway survives Skim. */}
         <article className="iter-card iter-held" id="guardian">
           <header className="iter-head">
             <span className="iter-no iter-no-held">HELD BACK</span>
             <span className="iter-tag">GUARDIAN · AD FRAUD</span>
           </header>
           <h3 className="iter-name"><em>Guardian.</em> &nbsp; The agent we chose not to ship.</h3>
-          <Slot id="guardianHeldBack" project="6labs-ai" entry={sixLabsAiAssets.guardianHeldBack} aspect="21:9" className="placeholder-iter">
-            <div className="placeholder-grid-bg"></div>
-            <div className="placeholder-tag">FIG. 06</div>
-            <div className="placeholder-label">Guardian — concept screen / red-team artifact</div>
-            <div className="placeholder-status">DROP IMAGE HERE</div>
-          </Slot>
+          <div data-caption="Guardian — the ad-fraud agent, held back for more accuracy testing">
+            <Slot id="guardianHeldBack" project="6labs-ai" entry={sixLabsAiAssets.guardianHeldBack} aspect="21:9" className="placeholder-iter">
+              <div className="placeholder-grid-bg"></div>
+              <div className="placeholder-tag">FIG. 06</div>
+              <div className="placeholder-label">Guardian — concept screen / red-team artifact</div>
+              <div className="placeholder-status">DROP IMAGE HERE</div>
+            </Slot>
+          </div>
           <div className="iter-body">
-            <div className="iter-row">
+            <div className="iter-row" data-read-only>
               <div className="iter-label">What it does</div>
               <p className="iter-text">Detects ad fraud across player sessions and gathers video evidence to recover wasted UA spend.</p>
             </div>
-            <div className="iter-row">
+            <div className="iter-row" data-read-only>
               <div className="iter-label">Why it didn&apos;t ship with the others</div>
               <p className="iter-text">Fraud detection is sensitive territory — it deals with real ad spend and real accusations against real partners. We chose to push it back, raise the accuracy bar, and run more testing before making it available. Shipping discipline mattered more than shipping count.</p>
+            </div>
+            <div className="iter-row">
+              <div className="iter-label">Decision</div>
+              <p className="iter-text iter-decision">Held back on purpose: fraud detection touches real ad spend and real partners, so we raised the accuracy bar before making it available.</p>
             </div>
           </div>
         </article>
@@ -374,22 +405,25 @@ export default function SixLabsCaseStudy() {
 
       {/* § 04 — AI-NATIVE WORKFLOW CALLOUT */}
       <section className="cs" id="ai-native" data-reveal>
-        <div className="sec-head">
-          <span className="num">§04</span>
-          <span className="ttl">Built in an <em>AI-native workflow.</em></span>
-          <span>process</span>
-        </div>
+        <SecHead
+          num="§04"
+          ttl={<>Built in an <em>AI-native workflow.</em></>}
+          tag="process"
+          deck={<>Designed in an <b>AI-native workflow</b>: Figma↔code round-trips through Claude Code, custom skills for the team, internal workshops for the wider org.</>}
+        />
 
         <div className="callout">
-          <p className="callout-lede">
+          <p className="callout-lede" data-read-only>
             6labs.ai was designed in an AI-native workflow — Figma↔code round-trips through Claude Code, custom Claude Code skills built for the team, and internal AI workshops to bring the broader org along.
           </p>
-          <Slot id="aiNativeRoundTrip" project="6labs-ai" entry={sixLabsAiAssets.aiNativeRoundTrip} aspect="21:9" className="placeholder-callout">
-            <div className="placeholder-grid-bg"></div>
-            <div className="placeholder-tag">FIG. 07</div>
-            <div className="placeholder-label">Round-trip artifact — Figma ↔ code</div>
-            <div className="placeholder-status">DROP IMAGE HERE</div>
-          </Slot>
+          <div data-caption="Figma ↔ code round-trip through Claude Code — one design artifact, both directions">
+            <Slot id="aiNativeRoundTrip" project="6labs-ai" entry={sixLabsAiAssets.aiNativeRoundTrip} aspect="21:9" className="placeholder-callout">
+              <div className="placeholder-grid-bg"></div>
+              <div className="placeholder-tag">FIG. 07</div>
+              <div className="placeholder-label">Round-trip artifact — Figma ↔ code</div>
+              <div className="placeholder-status">DROP IMAGE HERE</div>
+            </Slot>
+          </div>
           <p className="callout-link">
             → Full process case study: <Link href="/ai-native-workflow"><em>An AI workflow that actually works</em></Link>
           </p>
@@ -398,13 +432,14 @@ export default function SixLabsCaseStudy() {
 
       {/* § 05 — WHAT SHIPPED + EARLY SIGNAL */}
       <section className="cs inv" id="shipped" data-reveal>
-        <div className="sec-head">
-          <span className="num">§05</span>
-          <span className="ttl">What <em>shipped,</em> and what we&apos;re hearing.</span>
-          <span>signal</span>
-        </div>
+        <SecHead
+          num="§05"
+          ttl={<>What <em>shipped,</em> and what we&apos;re hearing.</>}
+          tag="signal"
+          deck={<>Four agents live with Barista as the default surface; the pilot tour doubled as usability research and <b>12 studios</b> signed in 30 days.</>}
+        />
 
-        <p className="ctx-lede" style={{ maxWidth: "72ch", marginBottom: 32 }}>
+        <p className="ctx-lede" data-read-only style={{ maxWidth: "72ch", marginBottom: 32 }}>
           Four agents (Barista, Radiologist, Oracle, Forecaster) powered by the SixthSense™ Engine — the platform&apos;s name for the gameplay-trained model layer underneath. Barista is the default landing experience; Radiologist and Oracle are reached through it or directly.
         </p>
 
@@ -414,22 +449,25 @@ export default function SixLabsCaseStudy() {
               slotId: "agentSurface4up" as const,
               tag: "FIG. 08",
               label: "The 4-agent surface",
+              lightbox: "The 4-agent surface on the SixthSense™ Engine",
               caption: "Barista (assistant), Radiologist (deep session inspector), Oracle (behavioural intelligence), Forecaster (predictive personas) — all powered by the SixthSense™ Engine. Barista is the default surface; Radiologist and Oracle reachable through it or directly.",
             },
             {
               slotId: "oracleQueryFlow" as const,
               tag: "FIG. 09",
               label: "Oracle — focused query flow",
+              lightbox: "Oracle answers a focused question with grounded video evidence",
               caption: "A dev asks a focused question across many sessions — “where did players lose the most HP and what caused it?” — and Oracle answers with grounded video evidence underneath. The most novel capability and the easiest to anonymise; this is the flow that demos best in pilot meetings.",
             },
             {
               slotId: "baristaSuggestionCard" as const,
               tag: "FIG. 10",
               label: "Barista — proactive suggestion card",
+              lightbox: "Barista proposes the next analysis for the dev's role",
               caption: "Barista decides which agent to invoke and frames the result in language that fits the dev’s role on the team (PM, game designer, LiveOps, marketer). The on-ramp that solved query authoring — devs land here first.",
             },
           ]).map((p) => (
-            <div key={p.tag} className="ship-row">
+            <div key={p.tag} className="ship-row" data-caption={p.lightbox}>
               <Slot id={p.slotId} project="6labs-ai" entry={sixLabsAiAssets[p.slotId]} aspect="16:9" className="placeholder-ship">
                 <div className="placeholder-grid-bg"></div>
                 <div className="placeholder-tag">{p.tag}</div>
@@ -444,7 +482,7 @@ export default function SixLabsCaseStudy() {
           ))}
         </div>
 
-        <div className="signal-grid">
+        <div className="signal-grid" data-read-only>
           <div className="signal-block">
             <h6>Pilot tour</h6>
             <p>Demos in <b>US, Japan, and Korea</b>, including a Free Fire–class title. Responses positive across regions.</p>
@@ -462,27 +500,41 @@ export default function SixLabsCaseStudy() {
 
       {/* § 06 — WHAT I'D DO DIFFERENTLY */}
       <section className="cs" id="reflection" data-reveal>
-        <div className="sec-head">
-          <span className="num">§06</span>
-          <span className="ttl">What I&apos;d do <em>differently.</em></span>
-          <span>reflection</span>
-        </div>
+        <SecHead
+          num="§06"
+          ttl={<>What I&apos;d do <em>differently.</em></>}
+          tag="reflection"
+          deck={<>Prototype against devs&apos; real questions before any infra: we caught the <b>&ldquo;what would I even ask?&rdquo;</b> gap six months late.</>}
+        />
 
-        <div className="reflect-grid reflect-3">
-          <div className="reflect-block">
-            <span className="reflect-eyebrow">01 · AI-native, day one</span>
-            <h4>Integrate the Figma↔code round-trip from <em>day one.</em></h4>
-            <p>I brought my round-trip workflow in partway. Doing it from the start would have kept the design system tighter in code, and I&apos;d have used dev branches as a design exploration surface, not a downstream artifact.</p>
+        {/* Scene: the session library stays put while the reflections advance. */}
+        <div className="scene">
+          <div className="scene-fig" data-caption="The session library — filters, AI summary, session info — where devs still had to know what to look for">
+            <Slot id="aiHighlightsCorpus2" project="6labs-ai" entry={sixLabsAiAssets.aiHighlightsCorpus2} aspect="1:1">
+              <div className="placeholder-grid-bg"></div>
+              <div className="placeholder-tag">FIG. 11</div>
+              <div className="placeholder-label">Session library — filters, AI summary, session info</div>
+              <div className="placeholder-status">DROP IMAGE HERE</div>
+            </Slot>
           </div>
-          <div className="reflect-block">
-            <span className="reflect-eyebrow">02 · Prototype against real test cases</span>
-            <h4>Iterate on real test cases with working prototypes <em>before any infra.</em></h4>
-            <p>Before Iteration 1&apos;s POC, we should have run working prototypes against the real questions devs were trying to ask — the &ldquo;what would I even ask this?&rdquo; gap that Barista eventually solved. We caught it <em>post-launch</em> of Iteration 2 — six months late.</p>
-          </div>
-          <div className="reflect-block">
-            <span className="reflect-eyebrow">03 · Eval rubrics, week one</span>
-            <h4>Co-author agent-eval rubrics with PMs from <em>week one.</em></h4>
-            <p>With agents, &ldquo;looks right&rdquo; isn&apos;t a quality bar — you need pre-defined eval cases, co-authored with PMs at concept time. We&apos;re catching up on this now.</p>
+          <div className="scene-text">
+            <div className="reflect-grid reflect-3">
+              <div className="reflect-block">
+                <span className="reflect-eyebrow">01 · AI-native, day one</span>
+                <h4>Integrate the Figma↔code round-trip from <em>day one.</em></h4>
+                <p data-read-only>I brought my round-trip workflow in partway. Doing it from the start would have kept the design system tighter in code, and I&apos;d have used dev branches as a design exploration surface, not a downstream artifact.</p>
+              </div>
+              <div className="reflect-block">
+                <span className="reflect-eyebrow">02 · Prototype against real test cases</span>
+                <h4>Iterate on real test cases with working prototypes <em>before any infra.</em></h4>
+                <p data-read-only>Before Iteration 1&apos;s POC, we should have run working prototypes against the real questions devs were trying to ask — the &ldquo;what would I even ask this?&rdquo; gap that Barista eventually solved. We caught it <em>post-launch</em> of Iteration 2 — six months late.</p>
+              </div>
+              <div className="reflect-block">
+                <span className="reflect-eyebrow">03 · Eval rubrics, week one</span>
+                <h4>Co-author agent-eval rubrics with PMs from <em>week one.</em></h4>
+                <p data-read-only>With agents, &ldquo;looks right&rdquo; isn&apos;t a quality bar — you need pre-defined eval cases, co-authored with PMs at concept time. We&apos;re catching up on this now.</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

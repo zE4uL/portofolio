@@ -1,17 +1,32 @@
-﻿"use client";
+"use client";
 
+import "./story.css";
 import Link from "next/link";
 import { useEffect } from "react";
 import { Slot } from "@/components/assets/Slot";
 import { HeroDeck, deckFromAssets } from "@/components/case-study/HeroDeck";
 import Tldr from "@/components/case-study/Tldr";
 import CaseStudyChrome from "@/components/case-study/CaseStudyChrome";
-import { amwayAssets } from "./assets";
+import SecHead from "@/components/case-study/SecHead";
+import FlowScrubber, { type ScrubStep } from "@/components/case-study/FlowScrubber";
+import { amwayAssets, type AmwaySlotId } from "./assets";
 
-const DECK_IMAGES = deckFromAssets(amwayAssets, [["appShot01", "Seller app"], ["webShot01", "Retail web"], ["dsShot01", "Shared design system"], ["appShot02", "App flows"], ["webShot02", "Web flows"]]);
+const DECK_IMAGES = deckFromAssets(amwayAssets, [["appShot01", "Seller app — customer flow"], ["webShot01", "Web — nutrition catalogue"], ["dsShot01", "Catalog card sort"], ["appShot02", "App — ABO flow"], ["webShot02", "Visual design summary"]]);
 
 const BEHANCE_URL =
   "https://www.behance.net/gallery/121037207/E-commerce-platform-UX-case-study?utm_source=portfolio&utm_medium=case-study";
+
+/* Recap plates for the reflection chapter — the same assets, in the order the work happened.
+   Built from the manifest only; a slot without an image drops out of the scrubber. */
+const plate = (k: AmwaySlotId) => amwayAssets[k]?.src ?? "";
+const RECAP_STEPS: ScrubStep[] = [
+  { src: plate("research"), title: "Discovery", note: "Five stakeholder interviews, the lead ABO persona, a competitive teardown of Oriflame, Herbalife and Vestige, the customer journey map and user flows." },
+  { src: plate("dsShot01"), title: "Catalog card sort", note: "The four main navigations regrouped into sections that follow how ABOs and buyers look for products." },
+  { src: plate("appShot01"), title: "App — customer flow", note: "Home, nutrition catalog, product detail, cart, address, order confirmed." },
+  { src: plate("appShot02"), title: "App — ABO flow", note: "Profile completion, the orientation program, AmPoint rewards." },
+  { src: plate("webShot01"), title: "Web — nutrition catalogue", note: "Listing with the filter rail, sort and add-to-cart, on the global Amway frame." },
+  { src: plate("webShot02"), title: "Visual design summary", note: "200+ screens and 60+ layouts across web landing, listing and app product pages, on the new design system." },
+].filter((step) => step.src !== "");
 
 export default function AmwayIndiaCaseStudy() {
 
@@ -64,7 +79,7 @@ export default function AmwayIndiaCaseStudy() {
 
       <section className="hero-cs">
         <div className="breadcrumb">
-          <span>§06</span><span className="sep">/</span>
+          <span>Case 05</span><span className="sep">/</span>
           <span>Selected Work</span><span className="sep">/</span>
           <b>Amway India</b><span className="sep">/</span>
           <span className="accent">2020 → 2021</span>
@@ -148,16 +163,18 @@ export default function AmwayIndiaCaseStudy() {
       />
 
       {/* CONTEXT */}
-      <section className="cs" id="context" data-reveal>
-        <div className="sec-head">
-          <span className="num">§01</span>
-          <span className="ttl">The <em>brief.</em> &nbsp; What was on the table.</span>
-          <span>2020 / Pre-redesign</span>
-        </div>
+      <section className="cs" id="context" data-reveal data-tone="setup">
+        <SecHead
+          num="§01"
+          ttl={<>The <em>brief.</em> &nbsp; What was on the table.</>}
+          tag="2020 / Pre-redesign"
+          deck={<>Millions of <b>ABOs</b> ran their businesses across an app and a website that had grown apart — same brand, two visual languages, no shared library.</>}
+        />
 
         <div className="ctx-grid">
           <p className="ctx-lede">
-            Amway India serves millions of <em>ABOs</em> (Amway Business Owners) running independent direct-sales businesses across the country. The existing app and website had grown organically — flows were inconsistent, the mobile catalog and the web catalog felt like different products, and the global Amway brand sat awkwardly on top of locally-specific user behaviour.
+            Amway India serves millions of <em>ABOs</em> (Amway Business Owners) running independent direct-sales businesses across the country.{" "}
+            <span data-read-only>The existing app and website had grown organically — flows were inconsistent, the mobile catalog and the web catalog felt like different products, and the global Amway brand sat awkwardly on top of locally-specific user behaviour.</span>
           </p>
           <div className="ctx-side">
             <dl><dt>Pain · 01</dt><dd>App and web evolved separately — same brand, two different visual languages.</dd></dl>
@@ -167,7 +184,7 @@ export default function AmwayIndiaCaseStudy() {
           </div>
         </div>
 
-        <div className="art-block">
+        <div className="art-block" data-caption="Discovery — five stakeholder interviews, the lead ABO persona, a competitive teardown of Oriflame, Herbalife and Vestige, the customer journey map and user flows">
           <div className="art-block-head">
             <span><b>FIG. 02</b> · Research, personas, opportunity map</span>
           </div>
@@ -175,27 +192,31 @@ export default function AmwayIndiaCaseStudy() {
             <div className="ph-grid"></div>
           </Slot>
           <div className="caption">
-            <span><b>About this:</b> a slice from discovery — ABO interview verbatims (left column), the lead-persona card, competitive teardown across direct-selling and lifestyle apps, and the six-stage customer journey map (discover → engage → inquire → buy → during → after) that anchored the redesign brief.</span>
+            <span data-read-only><b>About this:</b> a slice from discovery — stakeholder interview verbatims (left column), the lead-persona card, competitive teardown of Oriflame, Herbalife and Vestige, and the six-stage customer journey map (discover → engage → inquire → buy → during → after) that anchored the redesign brief.</span>
             <span className="accent">research · 2020</span>
           </div>
         </div>
       </section>
 
       {/* WHAT I WORKED ON */}
-      <section className="cs inv" id="pillars" data-reveal>
-        <div className="sec-head">
-          <span className="num">§02</span>
-          <span className="ttl">Three things at once. <em>App, web, system.</em></span>
-          <span>The Move</span>
+      <section className="cs inv" id="pillars" data-reveal data-tone="setup">
+        <SecHead
+          num="§02"
+          ttl={<>Three things at once. <em>App, web, system.</em></>}
+          tag="The Move"
+          deck={<>The bet: rework <b>app and web in parallel</b> and build the shared system alongside the screens, so each surface could feed the next.</>}
+        />
+
+        <div>
+          <p className="ctx-lede" style={{ maxWidth: "62ch", marginBottom: 24 }}>
+            <b>From research to pillars.</b> Eight ABO interviews surfaced two recurring frustrations: app users couldn&apos;t complete returns without calling the helpline, and web users gave up at checkout because addresses didn&apos;t pre-fill from the app.{" "}
+            <span data-read-only>Both pains traced back to disjoint information architecture — which set up <em>Pillar 02</em>: a single shared system across app and web.</span>
+          </p>
+
+          <p className="ctx-lede" style={{ maxWidth: "62ch", marginBottom: 60 }}>
+            The redesign couldn&apos;t happen in series — both surfaces were live and the brand team was actively shipping. We worked in parallel and built the <em>system</em> alongside the screens, so each one could feed the next.
+          </p>
         </div>
-
-        <p className="ctx-lede" style={{ maxWidth: "62ch", marginBottom: 24 }}>
-          <b>From research to pillars.</b> Eight ABO interviews surfaced two recurring frustrations: app users couldn&apos;t complete returns without calling the helpline, and web users gave up at checkout because addresses didn&apos;t pre-fill from the app. Both pains traced back to disjoint information architecture — which set up <em>Pillar 02</em>: a single shared system across app and web.
-        </p>
-
-        <p className="ctx-lede" style={{ maxWidth: "62ch", marginBottom: 60 }}>
-          The redesign couldn&apos;t happen in series — both surfaces were live and the brand team was actively shipping. We worked in parallel and built the <em>system</em> alongside the screens, so each one could feed the next.
-        </p>
 
         <div className="pillars pillars--3">
           <div className="pillar">
@@ -214,70 +235,108 @@ export default function AmwayIndiaCaseStudy() {
             <p>Color, type, spacing, components, and patterns — the layer that made app and web feel like one product instead of two cousins.</p>
           </div>
         </div>
+
+        <div className="art-block" style={{ marginTop: 80 }} data-caption="Card sorting — the four main navigations regrouped into sections that follow how ABOs and buyers look for products">
+          <div className="art-block-head">
+            <span><b>FIG. 03</b> · Card sorting — the catalog information architecture</span>
+          </div>
+          <Slot id="dsShot01" project="amway-india" entry={amwayAssets.dsShot01} aspect="16:10">
+            <div className="ph-grid"></div>
+          </Slot>
+          <div className="caption">
+            <span data-read-only><b>About this:</b> the shared IA that both surfaces would sit on. The existing navigation submenus were split into more defined sections, and the four main navigations — Nutrition, Beauty, Personal care, Home &amp; living — were regrouped by how people actually look for products rather than by how the catalog was stored.</span>
+            <span className="accent">ia · shared across app + web</span>
+          </div>
+        </div>
       </section>
 
       {/* APP */}
-      <section className="cs" id="app" data-reveal>
-        <div className="sec-head">
-          <span className="num">§03</span>
-          <span className="ttl">The <em>app.</em></span>
-          <span>iOS / Android</span>
-        </div>
+      <section className="cs" id="app" data-reveal data-tone="decide">
+        <SecHead
+          num="§03"
+          ttl={<>The <em>app.</em> Rebuilt for repeat purchase.</>}
+          tag="iOS / Android"
+          deck={<>Two flows on one app: the <b>customer</b> path from home to order confirmed, and the ABO path through profile, orientation and AmPoint rewards.</>}
+        />
 
         <div className="art-quad art-quad--2">
-          <Slot id="appShot01" project="amway-india" entry={amwayAssets.appShot01} aspect="4:5">
-            <div className="ph-grid"></div>
-          </Slot>
-          <Slot id="appShot02" project="amway-india" entry={amwayAssets.appShot02} aspect="4:5">
-            <div className="ph-grid"></div>
-          </Slot>
+          <div data-caption="App — the customer flow: home, nutrition catalog, product detail, cart, address, order confirmed">
+            <Slot id="appShot01" project="amway-india" entry={amwayAssets.appShot01} aspect="4:5">
+              <div className="ph-grid"></div>
+            </Slot>
+          </div>
+          <div data-caption="App — the ABO flow: profile completion, the orientation program, AmPoint rewards">
+            <Slot id="appShot02" project="amway-india" entry={amwayAssets.appShot02} aspect="4:5">
+              <div className="ph-grid"></div>
+            </Slot>
+          </div>
         </div>
         <div className="caption" style={{ marginTop: 16 }}>
-          <span><b>About this:</b> two sides of the same app. Left — the customer flow: home, nutrition catalog, product detail, cart, address, order confirmed. Right — the ABO flow: profile completion, the orientation program, AmPoint rewards.</span>
+          <span>
+            <b>About this:</b> two sides of the same app.{" "}
+            <span data-read-only>Left — the customer flow: home, nutrition catalog, product detail, cart, address, order confirmed. Right — the ABO flow: profile completion, the orientation program, AmPoint rewards.</span>
+          </span>
           <span className="accent">app · ios + android</span>
         </div>
       </section>
 
       {/* WEB */}
-      <section className="cs inv" id="web" data-reveal>
-        <div className="sec-head">
-          <span className="num">§04</span>
-          <span className="ttl">The <em>web.</em></span>
-          <span>Desktop / responsive</span>
-        </div>
+      <section className="cs inv" id="web" data-reveal data-tone="decide">
+        <SecHead
+          num="§04"
+          ttl={<>The <em>web.</em> Global brand, local catalog.</>}
+          tag="Desktop / responsive"
+          deck={<>Landing, discovery, product detail and cart rebuilt in the <b>global Amway</b> frame, with the India catalog and content patterns kept as they were.</>}
+        />
 
-        <div className="art-block">
+        <div className="art-block" data-caption="Web — the nutrition catalogue: filter rail, sort, results grid and add-to-cart">
           <Slot id="webShot01" project="amway-india" entry={amwayAssets.webShot01} aspect="16:9">
             <div className="ph-grid"></div>
           </Slot>
           <div className="caption">
-            <span><b>FIG. 04</b> · Web — landing / discovery</span>
+            <span><b>FIG. 04</b> · Web — nutrition catalogue</span>
             <span className="accent">desktop</span>
           </div>
         </div>
 
-        <div className="art-block" style={{ marginTop: 40 }}>
+        <div className="art-block" style={{ marginTop: 40 }} data-caption="Visual design summary — 200+ screens, 60+ layouts and 80+ hours of prototyping across web landing, listing and app product pages">
           <Slot id="webShot02" project="amway-india" entry={amwayAssets.webShot02} aspect="16:9">
             <div className="ph-grid"></div>
           </Slot>
           <div className="caption">
-            <span><b>FIG. 05</b> · Web — product detail / cart</span>
+            <span><b>FIG. 05</b> · Visual design summary — web and app</span>
             <span className="accent">desktop</span>
           </div>
         </div>
       </section>
 
       {/* DS */}
-      <section className="cs" id="ds" data-reveal>
-        <div className="sec-head">
-          <span className="num">§05</span>
-          <span className="ttl">The <em>system.</em></span>
-          <span>Design System · 2020</span>
+      <section className="cs" id="ds" data-reveal data-tone="decide">
+        <SecHead
+          num="§05"
+          ttl={<>The <em>system</em> that held both together.</>}
+          tag="Design System · 2020"
+          deck={<>Color, type, spacing, components and patterns — the <b>one layer</b> built so app and web would read as one product instead of two cousins.</>}
+        />
+
+        <div className="art-block" data-caption="App and web on one visual language — the cover of the platform redesign">
+          <div className="art-block-head">
+            <span><b>FIG. 06</b> · App and web on one visual language</span>
+          </div>
+          <Slot id="coverHero" project="amway-india" entry={amwayAssets.coverHero} aspect="16:10">
+            <div className="ph-grid"></div>
+          </Slot>
+          <div className="caption">
+            <span data-read-only><b>About this:</b> the web landing and the app product page side by side — the same type, colour, spacing and component grammar on both surfaces, inside Amway&apos;s global brand frame.</span>
+            <span className="accent">design system · 2020</span>
+          </div>
         </div>
 
-        <p className="ctx-lede" style={{ maxWidth: "62ch", marginBottom: 24 }}>
-          A shared design system was built alongside the screens, in accordance with Amway&apos;s global brand guidelines — so two designers could ship app and web surfaces without the brand drifting.
-        </p>
+                <div>
+          <p className="ctx-lede" style={{ maxWidth: "62ch", marginTop: 48, marginBottom: 24 }}>
+            A shared design system was built alongside the screens, in accordance with Amway&apos;s global brand guidelines — so two designers could ship app and web surfaces without the brand drifting.
+          </p>
+        </div>
 
         <a className="fig-cap-cont" href={BEHANCE_URL} target="_blank" rel="noopener noreferrer" style={{ display: "block", textDecoration: "none", borderTop: "1px solid var(--line)", marginTop: 8 }}>
           <span>— Read the <b>full case study</b> on <span className="fig-cap-cont-link">Behance ↗</span></span>
@@ -285,16 +344,23 @@ export default function AmwayIndiaCaseStudy() {
       </section>
 
       {/* WHY IT EARNS A SPOT */}
-      <section className="cs inv" id="reflect" data-reveal>
-        <div className="sec-head">
-          <span className="num">§06</span>
-          <span className="ttl">Why this <em>still earns a spot.</em></span>
-          <span>Honest self-review</span>
+      <section className="cs inv" id="reflect" data-reveal data-tone="reflect">
+        <SecHead
+          num="§06"
+          ttl={<>Why this <em>still earns a spot.</em></>}
+          tag="Honest self-review"
+          deck={<>A 2020 contract, three years before Float — I <b>rolled off mid-rollout</b>, so this chapter is what it proves and what I&rsquo;d push harder on next time.</>}
+        />
+
+        <div>
+          <p className="ctx-lede ctx-lede-intro" data-read-only>
+            A 2020 contract — three years before Float, my first real design-system effort. The work didn&apos;t fully ship under my hand (I rolled off mid-rollout), but the instincts it taught me show up in everything since. Listed below: what it proves, and what I&apos;d push harder on next time.
+          </p>
         </div>
 
-        <p className="ctx-lede ctx-lede-intro">
-          A 2020 contract — three years before Float, my first real design-system effort. The work didn&apos;t fully ship under my hand (I rolled off mid-rollout), but the instincts it taught me show up in everything since. Listed below: what it proves, and what I&apos;d push harder on next time.
-        </p>
+        <div className="reflect-recap">
+          <FlowScrubber title="What was on the table when I rolled off" steps={RECAP_STEPS} aspect="16 / 10" />
+        </div>
 
         <div className="reflect-stack">
           <article className="reflect-card reflect-pos">
@@ -303,6 +369,7 @@ export default function AmwayIndiaCaseStudy() {
               <div className="reflect-card-meta">
                 <span className="reflect-eyebrow">Kept</span>
                 <h3 className="reflect-card-title">What it <em>proves.</em></h3>
+                <p className="reflect-skim">B2C anchor at mainstream scale · Design-system thinking, year zero · Brand discipline under global guidelines</p>
               </div>
             </header>
             <ol className="reflect-list">
@@ -336,6 +403,7 @@ export default function AmwayIndiaCaseStudy() {
               <div className="reflect-card-meta">
                 <span className="reflect-eyebrow">Pushed harder next time</span>
                 <h3 className="reflect-card-title">What I&apos;d <em>change.</em></h3>
+                <p className="reflect-skim">Build the system sooner · Tighter ABO research loop · A stronger handover artifact</p>
               </div>
             </header>
             <ol className="reflect-list">

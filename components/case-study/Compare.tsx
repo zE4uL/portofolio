@@ -13,6 +13,9 @@ type Props = {
   aspect?: string;
   /** Initial divider position 0..100, default 50. */
   initial?: number;
+  /** Prefix marks for the two labels. Defaults read as killed (×) vs shipped (→); pass neutral marks for staged pairs. */
+  beforeMark?: string;
+  afterMark?: string;
 };
 
 /**
@@ -20,7 +23,7 @@ type Props = {
  * The divider is a real range input (keyboard + screen reader friendly); pointer drag
  * anywhere on the frame also moves it. Works on touch.
  */
-export default function Compare({ before, after, caption, aspect = "16 / 9", initial = 50 }: Props) {
+export default function Compare({ before, after, caption, aspect = "16 / 9", initial = 50, beforeMark = "×", afterMark = "→" }: Props) {
   const [pos, setPos] = useState(initial);
   const [dragging, setDragging] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -60,8 +63,8 @@ export default function Compare({ before, after, caption, aspect = "16 / 9", ini
         <img className="compare-img compare-img--before" src={before.src} alt={before.alt ?? before.label} loading="lazy" draggable={false} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="compare-img compare-img--after" src={after.src} alt={after.alt ?? after.label} loading="lazy" draggable={false} />
-        <span className="compare-tag compare-tag--before">× {before.label}</span>
-        <span className="compare-tag compare-tag--after">→ {after.label}</span>
+        <span className="compare-tag compare-tag--before">{beforeMark} {before.label}</span>
+        <span className="compare-tag compare-tag--after">{afterMark} {after.label}</span>
         <span className="compare-divider" aria-hidden="true">
           <span className="compare-handle">⇆</span>
         </span>

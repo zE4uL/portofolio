@@ -1,0 +1,5 @@
+/* BlueStacks — story-layer overrides, scoped to this page only.
+   The chapter head (SecHead + deck) is wrapped in .chapter-head so the deck <p>
+   does not become the section's first <p> and hide every .ctx-lede in Skim.
+   Mirror the shared "> .sec-head stays put" rule for that wrapper. */
+.cs-bluestacks [data-reveal] > .chapter-head { opacity: 1; transform: none; transition: none; }

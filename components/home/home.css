@@ -1705,7 +1705,7 @@ html[data-theme="dark"] .story-dock-mode:not(.is-skim), html[data-theme="dark"] 
    Skim mode: story beats only (headers, ledes, figures, numbers, decisions)
    -------------------------------------------------------------------------- */
 .cs-page[data-mode="skim"] :is(.ctx-side, .fig-intro-body, .dec-row-body, .reflect-item-body, .flow-body, .ship-caption, .stat-sub, .outcome-body, .pillar p, .iter-text p, .tl-step p, .tl-step ul, .lede-sub, .stats-foot, .step-caption .body, .decision .dbody, .constraint-list, .cs-pull, [data-read-only]) { display: none !important; }
-.cs-page[data-mode="skim"] .ctx-lede:not(:first-of-type) { display: none !important; }
+.cs-page[data-mode="skim"] .ctx-lede ~ .ctx-lede { display: none !important; }
 .cs-page[data-mode="skim"] .ctx-grid { grid-template-columns: 1fr; }
 .cs-page[data-mode="skim"] section.cs { padding-top: clamp(48px, 6vw, 80px); padding-bottom: clamp(48px, 6vw, 80px); }
 .cs-page[data-mode="skim"] .sec-head { margin-bottom: clamp(24px, 3vw, 40px); }
@@ -1949,7 +1949,7 @@ html[data-theme="dark"] .story-dock-mode:not(.is-skim), html[data-theme="dark"] 
 
 /* skim: folded blocks come back per chapter via the expander */
 .cs-page[data-mode="skim"] section.cs[data-expanded="true"] :is(.ctx-side, .fig-intro-body, .dec-row-body, .reflect-item-body, .flow-body, .ship-caption, .stat-sub, .outcome-body, .pillar p, .iter-text p, .tl-step p, .tl-step ul, .lede-sub, .stats-foot, .step-caption .body, .decision .dbody, .constraint-list, .cs-pull, [data-read-only]) { display: revert !important; }
-.cs-page[data-mode="skim"] section.cs[data-expanded="true"] .ctx-lede:not(:first-of-type) { display: revert !important; }
+.cs-page[data-mode="skim"] section.cs[data-expanded="true"] .ctx-lede ~ .ctx-lede { display: revert !important; }
 .cs-page[data-mode="skim"] section.cs[data-expanded="true"] .ctx-grid { grid-template-columns: 1.4fr 1fr; }
 .skim-more {
   display: flex;

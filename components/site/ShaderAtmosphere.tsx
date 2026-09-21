@@ -88,10 +88,10 @@ export default function ShaderAtmosphere({ intensity = 1, className = "" }: Prop
   useEffect(() => {
     const mq = window.matchMedia("(pointer: fine) and (min-width: 1024px) and (prefers-reduced-motion: no-preference)");
     const apply = () => setEnabled(mq.matches);
-    const id = requestAnimationFrame(apply);
+    const id = setTimeout(apply, 0);
     mq.addEventListener("change", apply);
     return () => {
-      cancelAnimationFrame(id);
+      clearTimeout(id);
       mq.removeEventListener("change", apply);
     };
   }, []);

@@ -1,0 +1,8 @@
+/* 6labs.ai — story-layer tweaks, scoped to .cs-6labs. No new colours/fonts; spacing reuses page values. */
+
+/* Skim replacement for the iteration stack: keep the same breathing room the stack had above Guardian. */
+.cs-6labs .iter-scrub { margin-bottom: 48px; }
+.cs-6labs .iter-scrub .scrubber-frame { border-radius: 0; }
+
+/* §06: figure + reflections as a scene; the 3-up grid becomes a single column beside the sticky figure. */
+.cs-6labs #reflection .scene .reflect-3 { grid-template-columns: 1fr; margin-top: 0; }

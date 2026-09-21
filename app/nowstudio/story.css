@@ -1,0 +1,8 @@
+/* nowStudio — story-layer page hooks. Scoped under .cs-nowstudio; reuses existing values only. */
+
+/* Skim-only scrubber that stands in for the .iter-stack (mirrors .cs-nowstudio .iter-stack margin). */
+.cs-nowstudio .iter-scrub { margin-top: 16px; }
+
+/* Compare sits between the decision title and the folded body; caption measure mirrors .dec-row-body. */
+.cs-nowstudio .dec-compare { width: 100%; }
+.cs-nowstudio .dec-compare .compare-caption { max-width: 60ch; }

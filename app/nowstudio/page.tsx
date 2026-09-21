@@ -1,14 +1,36 @@
-﻿"use client";
+"use client";
 
+import "./story.css";
 import Link from "next/link";
 import { useEffect } from "react";
 import { Slot } from "@/components/assets/Slot";
 import { HeroDeck, deckFromAssets } from "@/components/case-study/HeroDeck";
 import Tldr from "@/components/case-study/Tldr";
 import CaseStudyChrome from "@/components/case-study/CaseStudyChrome";
-import { nowstudioAssets } from "./assets";
+import SecHead from "@/components/case-study/SecHead";
+import Compare from "@/components/case-study/Compare";
+import FlowScrubber, { type ScrubStep } from "@/components/case-study/FlowScrubber";
+import { nowstudioAssets, type NowstudioSlotId } from "./assets";
 
 const DECK_IMAGES = deckFromAssets(nowstudioAssets, [["v3Shipped", "v3: one dashboard, six stores"], ["dashboard", "The dashboard"], ["analytics", "Analytics devs never had"], ["rbac", "Roles and permissions"], ["v0Inherited", "v0, what I inherited"]]);
+
+const src = (id: NowstudioSlotId) => nowstudioAssets[id]?.src ?? "";
+
+/* Skim-mode scrubbers — built from the same assets.ts entries as the full stacks below. */
+const ITER_STEPS: ScrubStep[] = [
+  { src: src("iterV1"), title: "v1 · 2022 — The bridge", note: "A self-serve route onto now.gg cloud. Decision: scale the surface." },
+  { src: src("iterV2"), title: "v2 · 2023 — The bucketing era", note: "Five buckets per app — Publish · Payments · Webshop · Traffic · Analytics." },
+  { src: src("iterV3"), title: "v3 · 2024 → now — The compliance layer", note: "Six storefronts, one compliance flow. Samsung Galaxy Store is next." },
+];
+
+const FLOW_STEPS: ScrubStep[] = [
+  { src: src("flow01"), title: "01 · Publisher details", note: "Email, privacy policy, terms, optional custom domain — attached to every release." },
+  { src: src("flow02"), title: "02 · Regions", note: "Regulations and per-region availability surface inline; no shipping into a blocked market." },
+  { src: src("flow03"), title: "03 · Listing & assets", note: "Title, description, screenshots — or one-click import from Google Play." },
+  { src: src("flow04"), title: "04 · Channels", note: "One config; six storefronts." },
+  { src: src("flow05"), title: "05 · Integration", note: "The now SDK for analytics, IAP and telemetry — opt-in, never enforced." },
+  { src: src("flow06"), title: "06 · Bundle & publish", note: "Upload APK or AAB, review every selected channel, publish atomically." },
+];
 
 export default function NowStudioCaseStudy() {
 
@@ -142,11 +164,12 @@ export default function NowStudioCaseStudy() {
 
       {/* §00 — STATS */}
       <section className="cs" id="stats" data-reveal>
-        <div className="sec-head">
-          <span className="num">§00</span>
-          <span className="ttl">Where it stands, <em>today.</em></span>
-          <span>2026 · in flight</span>
-        </div>
+        <SecHead
+          num="§00"
+          ttl={<>Where it stands, <em>today.</em></>}
+          tag="2026 · in flight"
+          deck={<>One Studio build reaches <b>six storefronts</b>; 60+ studios and 100+ titles ship through it today.</>}
+        />
 
         <div className="stats-grid">
           <div className="stat-block">
@@ -162,7 +185,7 @@ export default function NowStudioCaseStudy() {
           <div className="stat-block">
             <h4 className="stat-num">100<span className="sym">+</span></h4>
             <p className="stat-label">Titles published through Studio</p>
-            <p className="stat-sub">Directional — published mobile titles that have shipped to at least one of the six channels through Studio since v1 went live.</p>
+            <p className="stat-sub">Published mobile titles that have shipped to at least one of the six channels through Studio since v1 went live.</p>
           </div>
         </div>
 
@@ -171,15 +194,16 @@ export default function NowStudioCaseStudy() {
 
       {/* §01 — THE PROBLEM */}
       <section className="cs" id="context" data-reveal>
-        <div className="sec-head">
-          <span className="num">§01</span>
-          <span className="ttl">The <em>problem.</em> &nbsp; Why now Studio had to exist.</span>
-          <span>setup · 2022</span>
-        </div>
+        <SecHead
+          num="§01"
+          ttl={<>The <em>problem.</em> &nbsp; Why now Studio had to exist.</>}
+          tag="setup · 2022"
+          deck={<>now.gg&apos;s cloud needed games at scale, but the catalog couldn&apos;t grow on <b>hand-loading</b> one build at a time.</>}
+        />
 
         <div className="ctx-grid">
           <p className="ctx-lede">
-            now.gg had built cloud infra streaming Android games to millions of browser users — but the catalog couldn&apos;t scale on hand-holding. Devs, meanwhile, were locked into Google &amp; Apple&apos;s economics with no native way to test on cloud or reach a browser-first audience. The bet behind Studio was simple: <em>bring your game to now.gg, get cloud distribution, better unit economics, and visibility your old stores didn&apos;t give you.</em>
+            now.gg had built cloud infra streaming Android games to millions of browser users — but the catalog couldn&apos;t scale on hand-holding.<span data-read-only> Devs, meanwhile, were locked into Google &amp; Apple&apos;s economics with no native way to test on cloud or reach a browser-first audience. The bet behind Studio was simple: <em>bring your game to now.gg, get cloud distribution, better unit economics, and visibility your old stores didn&apos;t give you.</em></span>
           </p>
           <div className="ctx-side">
             <dl><dt>Signal · 01</dt><dd>now.gg&apos;s cloud play needed games at scale — and our internal team was the bottleneck loading them one at a time.</dd></dl>
@@ -191,22 +215,22 @@ export default function NowStudioCaseStudy() {
 
         <div className="pillars">
           <div className="pillar">
-            <div className="num">01 — DISTRIBUTION</div>
+            <div className="num" data-read-only>01 — DISTRIBUTION</div>
             <h4>Cloud reach, <em>day one</em></h4>
             <p>Publish to now.gg and stream Android games to millions of browser users — no app install, no platform gatekeeping.</p>
           </div>
           <div className="pillar">
-            <div className="num">02 — REVENUE</div>
+            <div className="num" data-read-only>02 — REVENUE</div>
             <h4>Keep <em>more</em> of every IAP</h4>
             <p>Drop in the Payments SDK and bypass the 30% storefront cut. Per-deal terms, but always meaningfully lower than Apple or Google.</p>
           </div>
           <div className="pillar">
-            <div className="num">03 — VISIBILITY</div>
+            <div className="num" data-read-only>03 — VISIBILITY</div>
             <h4>Analytics devs <em>didn&apos;t</em> have</h4>
             <p>Sessions, users, IAP revenue, retention — surfaces the closed storefronts didn&apos;t give devs access to in any usable form.</p>
           </div>
           <div className="pillar">
-            <div className="num">04 — TEST</div>
+            <div className="num" data-read-only>04 — TEST</div>
             <h4>Real cloud, <em>before</em> launch</h4>
             <p>Test the build on real cloud infra, generate gated test links, pull tester feedback inline — all in the same flow as publish.</p>
           </div>
@@ -215,14 +239,15 @@ export default function NowStudioCaseStudy() {
 
       {/* EVOLUTION / 3 OVERHAULS */}
       <section className="cs inv" id="evolution" data-reveal>
-        <div className="sec-head">
-          <span className="num">§02</span>
-          <span className="ttl">Three overhauls. <em>Four years.</em> &nbsp; How the product evolved.</span>
-          <span>2022 → 2026</span>
-        </div>
+        <SecHead
+          num="§02"
+          ttl={<>Three overhauls. <em>Four years.</em> &nbsp; How the product evolved.</>}
+          tag="2022 → 2026"
+          deck={<>v1 was the self-serve bridge, v2 carved the surface into <b>five buckets</b>, v3 hid six stores&apos; compliance behind one flow.</>}
+        />
 
         <p className="ctx-lede ctx-lede-intro">
-          Each version responded to a different signal. v1 was the bridge — turn now.gg&apos;s scaling problem into a self-serve product devs would adopt. v2 was the surface re-architecture — too many features, one dashboard, devs drowning. v3 was the compliance layer — six storefronts behind one flow, hidden complexity, operational unlocks.
+          Each version responded to a different signal.<span data-read-only> v1 was the bridge — turn now.gg&apos;s scaling problem into a self-serve product devs would adopt. v2 was the surface re-architecture — too many features, one dashboard, devs drowning. v3 was the compliance layer — six storefronts behind one flow, hidden complexity, operational unlocks.</span>
         </p>
 
         {/* §02 — BEFORE / AFTER · v0 inherited → v3 shipped */}
@@ -230,34 +255,39 @@ export default function NowStudioCaseStudy() {
           <div className="fig-evidence-head">
             <span className="fig-evidence-kicker">— Before / After</span>
             <h3 className="fig-evidence-title">From a copy-paste pipeline to <em>self-serve in a single sitting.</em></h3>
-            <p className="fig-evidence-body">The inherited v0 was an internal tool — our team loaded every build by hand, 4–5 days per studio. v3 is the dashboard a dev sees today: six storefronts, one compliance flow, role-scoped, template-driven.</p>
+            <p className="fig-evidence-body" data-read-only>The inherited v0 was an internal tool — our team loaded every build by hand, 4–5 days per studio. v3 is the dashboard a dev sees today: six storefronts, one compliance flow, role-scoped, template-driven.</p>
           </div>
           <div className="fig-evidence-grid">
-            <figure className="fig-evidence-cell">
+            <figure className="fig-evidence-cell" data-caption="v0, the inherited internal tool — our team published every build by hand, 4–5 days each">
               <Slot id="v0Inherited" project="nowstudio" entry={nowstudioAssets.v0Inherited} aspect="16:9">
                 <div className="ph-grid"></div>
                 <div className="ph-label">v0 — <b>INHERITED STUDIO</b></div>
               </Slot>
               <figcaption className="fig-evidence-cap">
                 <span className="fig-evidence-tag"><b>v0 · 2021</b> · Inherited</span>
-                <p className="fig-evidence-note">An internal tool. Our team published builds for studios by hand. <b>4–5 days</b> per build, every step manual.</p>
+                <p className="fig-evidence-note" data-read-only>An internal tool. Our team published builds for studios by hand. <b>4–5 days</b> per build, every step manual.</p>
               </figcaption>
             </figure>
-            <figure className="fig-evidence-cell">
+            <figure className="fig-evidence-cell" data-caption="v3, the shipped dashboard — six storefronts behind one self-serve flow">
               <Slot id="v3Shipped" project="nowstudio" entry={nowstudioAssets.v3Shipped} aspect="16:9">
                 <div className="ph-grid"></div>
               </Slot>
               <figcaption className="fig-evidence-cap">
                 <span className="fig-evidence-tag"><b>v3 · 2024</b> · Shipped</span>
-                <p className="fig-evidence-note">Self-serve dashboard. Devs onboard, publish, monetize, measure — all in <b>a single sitting</b>. Six storefronts behind one flow.</p>
+                <p className="fig-evidence-note" data-read-only>Self-serve dashboard. Devs onboard, publish, monetize, measure — all in <b>a single sitting</b>. Six storefronts behind one flow.</p>
               </figcaption>
             </figure>
           </div>
         </div>
 
-        <div className="iter-stack">
+        {/* Skim: the three overhauls as one scrubber */}
+        <div className="iter-scrub" data-skim-only>
+          <FlowScrubber title="Three overhauls, 2022 → now" steps={ITER_STEPS} aspect="21 / 9" />
+        </div>
+
+        <div className="iter-stack" data-full-only>
           {/* v1 */}
-          <article className="iter-card">
+          <article className="iter-card" data-caption="v1 (2022) — the self-serve bridge onto now.gg cloud">
             <header className="iter-head">
               <span className="iter-no">v1 · 2022</span>
               <span className="iter-tag">THE BRIDGE</span>
@@ -290,7 +320,7 @@ export default function NowStudioCaseStudy() {
           </article>
 
           {/* v2 */}
-          <article className="iter-card">
+          <article className="iter-card" data-caption="v2 (2023) — the per-app surface carved into five buckets">
             <header className="iter-head">
               <span className="iter-no">v2 · 2023</span>
               <span className="iter-tag">THE BUCKETING ERA</span>
@@ -323,7 +353,7 @@ export default function NowStudioCaseStudy() {
           </article>
 
           {/* v3 */}
-          <article className="iter-card">
+          <article className="iter-card" data-caption="v3 (2024 → now) — six storefronts, one compliance flow">
             <header className="iter-head">
               <span className="iter-no">v3 · 2024 → NOW</span>
               <span className="iter-tag">THE COMPLIANCE LAYER</span>
@@ -356,7 +386,7 @@ export default function NowStudioCaseStudy() {
           </article>
         </div>
 
-        <div className="stores" style={{ marginTop: 0, borderTop: 0 }}>
+        <div className="stores" style={{ marginTop: 0, borderTop: 0 }} data-read-only>
           <div className="store"><div className="stno">CH 01</div><div className="stname">Cloud Store</div><div className="stsub">Powered by now.gg</div></div>
           <div className="store"><div className="stno">CH 02</div><div className="stname">BlueStacks Store</div><div className="stsub">Powered by now.gg</div></div>
           <div className="store"><div className="stno">CH 03</div><div className="stname">Huawei</div><div className="stsub">AppGallery</div></div>
@@ -365,7 +395,7 @@ export default function NowStudioCaseStudy() {
           <div className="store"><div className="stno">CH 06</div><div className="stname">Xiaomi</div><div className="stsub">GetApps</div></div>
         </div>
 
-        <div className="art-block">
+        <div className="art-block" data-caption="The v3 dashboard — every app with channel-status pills and a single New publish CTA">
           <div className="art-block-head">
             <span><b>FIG. 02</b> · The publishing dashboard, v3</span>
           </div>
@@ -375,7 +405,7 @@ export default function NowStudioCaseStudy() {
             <div className="art-corner br">PNG · 1920×1080</div>
             <div className="ph-label">FIG. 02 — <b>HOMEPAGE / DASHBOARD</b></div>
           </Slot>
-          <div className="caption">
+          <div className="caption" data-read-only>
             <span><b>About this:</b> the main dashboard — list of apps with channel-status pills, primary CTA (New publish), side nav.</span>
             <span className="accent">studio.now.gg / home</span>
           </div>
@@ -384,16 +414,25 @@ export default function NowStudioCaseStudy() {
 
       {/* KEY DECISIONS */}
       <section className="cs" id="decisions" data-reveal>
-        <div className="sec-head">
-          <span className="num">§03</span>
-          <span className="ttl">Four decisions, <em>and the paths we killed.</em></span>
-          <span>Craft + Tradeoffs</span>
-        </div>
+        <SecHead
+          num="§03"
+          ttl={<>Four decisions, <em>and the paths we killed.</em></>}
+          tag="Craft + Tradeoffs"
+          deck={<>Four calls; two came from killing a path — the six-tile onboarding grid and the <b>quick-publish wizard</b>.</>}
+        />
 
         <div className="decisions">
           <div className="decision">
             <div className="dno">CALL · 01</div>
             <h3>Onboard for the <em>one</em> goal a dev came for.</h3>
+            <div className="dec-compare">
+              <Compare
+                before={{ src: src("decOnboardingKilled"), label: "6-card grid" }}
+                after={{ src: src("decOnboardingShipped"), label: "Two-step modal" }}
+                caption="Six tiles read as six things to learn; two steps land the dev in one bucket."
+                aspect="16 / 9"
+              />
+            </div>
             <div className="dbody">
               <p className="dec-lede">Carving the surface into 5 buckets was the easy part. The trade-off was day-one onboarding — show all the doors, or pick the right one.</p>
 
@@ -403,10 +442,7 @@ export default function NowStudioCaseStudy() {
                     <span className="dec-row-tag">Considered, killed</span>
                     <span className="dec-row-name">A 6-card &ldquo;pick your job&rdquo; grid</span>
                   </div>
-                  <Slot id="decOnboardingKilled" project="nowstudio" entry={nowstudioAssets.decOnboardingKilled} aspect="16:9" className="dec-row-art">
-                    <div className="ph-grid"></div>
-                  </Slot>
-                  <p className="dec-row-body">Six tiles at sign-up: <b>Test my app · Take my app live · Add IAP products · Get more users · Add Payment SDK · Promote my app</b>. Zero gating — but <b>~90% of devs only need 2 of the 6</b>. The full grid read as &ldquo;six things to learn&rdquo;. Wrong tax in the first session.</p>
+                  <p className="dec-row-body" data-read-only>Six tiles at sign-up: <b>Test my app · Take my app live · Add IAP products · Get more users · Add Payment SDK · Promote my app</b>. Zero gating — but <b>~90% of devs only need 2 of the 6</b>. The full grid read as &ldquo;six things to learn&rdquo;. Wrong tax in the first session.</p>
                 </div>
 
                 <div className="dec-row shipped">
@@ -414,10 +450,7 @@ export default function NowStudioCaseStudy() {
                     <span className="dec-row-tag">Shipped</span>
                     <span className="dec-row-name">Two-step modal · goal + basics</span>
                   </div>
-                  <Slot id="decOnboardingShipped" project="nowstudio" entry={nowstudioAssets.decOnboardingShipped} aspect="16:9" className="dec-row-art">
-                    <div className="ph-grid"></div>
-                  </Slot>
-                  <p className="dec-row-body">Step 1 asks <b>app type</b> (Android · HTML5) and the <b>one thing they want first</b> — Publish, Test, or Webshop. Step 2 collects metadata they&apos;d need anyway (title, package, publisher, genre, language). The dev lands in the bucket they came for; the rest stay one click away.</p>
+                  <p className="dec-row-body" data-read-only>Step 1 asks <b>app type</b> (Android · HTML5) and the <b>one thing they want first</b> — Publish, Test, or Webshop. Step 2 collects metadata they&apos;d need anyway (title, package, publisher, genre, language). The dev lands in the bucket they came for; the rest stay one click away.</p>
                 </div>
               </div>
             </div>
@@ -426,6 +459,14 @@ export default function NowStudioCaseStudy() {
           <div className="decision">
             <div className="dno">CALL · 02</div>
             <h3>Per-step pages with <em>save &amp; resume</em> — not a wizard.</h3>
+            <div className="dec-compare">
+              <Compare
+                before={{ src: src("decFlowKilled"), label: "Quick-publish wizard" }}
+                after={{ src: src("decFlowShipped"), label: "6 steps · save & resume" }}
+                caption="One linear wizard couldn't carry six policy trees; six pages with resume can."
+                aspect="16 / 9"
+              />
+            </div>
             <div className="dbody">
               <p className="dec-lede">Publishing touches <b>40+ fields</b> across 6 storefronts. Whatever the flow looks like, devs would start it, get blocked, and come back hours or days later.</p>
 
@@ -435,10 +476,7 @@ export default function NowStudioCaseStudy() {
                     <span className="dec-row-tag">Considered, killed</span>
                     <span className="dec-row-name">Wizard-style quick-publish</span>
                   </div>
-                  <Slot id="decFlowKilled" project="nowstudio" entry={nowstudioAssets.decFlowKilled} aspect="16:9" className="dec-row-art">
-                    <div className="ph-grid"></div>
-                  </Slot>
-                  <p className="dec-row-body">A &ldquo;ship in 5 minutes&rdquo; wizard with smart defaults and the bare minimum upfront. Worked for one storefront. As Huawei, Amazon, OnePlus, Xiaomi and BlueStacks landed, the wizard couldn&apos;t carry <b>six policy trees</b> in a single linear flow without collapsing back into the wall it was meant to avoid.</p>
+                  <p className="dec-row-body" data-read-only>A &ldquo;ship in 5 minutes&rdquo; wizard with smart defaults and the bare minimum upfront. Worked for one storefront. As Huawei, Amazon, OnePlus, Xiaomi and BlueStacks landed, the wizard couldn&apos;t carry <b>six policy trees</b> in a single linear flow without collapsing back into the wall it was meant to avoid.</p>
                 </div>
 
                 <div className="dec-row shipped">
@@ -446,10 +484,7 @@ export default function NowStudioCaseStudy() {
                     <span className="dec-row-tag">Shipped</span>
                     <span className="dec-row-name">6 dedicated steps · save &amp; resume</span>
                   </div>
-                  <Slot id="decFlowShipped" project="nowstudio" entry={nowstudioAssets.decFlowShipped} aspect="16:9" className="dec-row-art">
-                    <div className="ph-grid"></div>
-                  </Slot>
-                  <p className="dec-row-body">Each step its own page with smart defaults and inline per-store policy callouts. Devs leave mid-flow and come back to the same step — no lost progress. Lower per-screen density, full per-store coverage.</p>
+                  <p className="dec-row-body" data-read-only>Each step its own page with smart defaults and inline per-store policy callouts. Devs leave mid-flow and come back to the same step — no lost progress. Lower per-screen density, full per-store coverage.</p>
                 </div>
               </div>
 
@@ -487,7 +522,7 @@ export default function NowStudioCaseStudy() {
           </div>
         </div>
 
-        <div className="fig-intro">
+        <div className="fig-intro" data-read-only>
           <span className="fig-intro-kicker">— Shipped, in detail</span>
           <h3 className="fig-intro-title">The calls above, as <em>actual product surface.</em></h3>
           <p className="fig-intro-body">Below: the 6-step publishing flow (CALL&nbsp;·&nbsp;02), the IAP &amp; pricing matrix and reusable templates (CALL&nbsp;·&nbsp;03), and the role-based access model (CALL&nbsp;·&nbsp;04) — as they exist in the live product.</p>
@@ -496,10 +531,16 @@ export default function NowStudioCaseStudy() {
         <div className="fig-block">
           <div className="fig-head">
             <span><b>FIG. 03</b> · publishing flow — 6 steps</span>
-            <span className="accent">drop a video on any step</span>
+            <span className="accent" data-read-only>drop a video on any step</span>
           </div>
-          <div className="flow-stack">
-            <div className="flow-step">
+
+          {/* Skim: the six steps as one scrubber */}
+          <div className="flow-scrub" data-skim-only>
+            <FlowScrubber title="The six-step publish flow" steps={FLOW_STEPS} aspect="16 / 10" />
+          </div>
+
+          <div className="flow-stack" data-full-only>
+            <div className="flow-step" data-caption="Publishing step 1 of 6 — publisher details: email, policies, optional custom domain">
               <div className="flow-no">01</div>
               <div className="flow-info">
                 <span className="flow-tag">Publisher · setup</span>
@@ -511,7 +552,7 @@ export default function NowStudioCaseStudy() {
               </Slot>
             </div>
 
-            <div className="flow-step">
+            <div className="flow-step" data-caption="Publishing step 2 of 6 — regions, with regulations and availability surfaced inline">
               <div className="flow-no">02</div>
               <div className="flow-info">
                 <span className="flow-tag">Geographies</span>
@@ -523,7 +564,7 @@ export default function NowStudioCaseStudy() {
               </Slot>
             </div>
 
-            <div className="flow-step">
+            <div className="flow-step" data-caption="Publishing step 3 of 6 — listing and assets, or a one-click import from Google Play">
               <div className="flow-no">03</div>
               <div className="flow-info">
                 <span className="flow-tag">Store listing</span>
@@ -535,7 +576,7 @@ export default function NowStudioCaseStudy() {
               </Slot>
             </div>
 
-            <div className="flow-step">
+            <div className="flow-step" data-caption="Publishing step 4 of 6 — channels: one config, six storefronts">
               <div className="flow-no">04</div>
               <div className="flow-info">
                 <span className="flow-tag">Distribution</span>
@@ -547,7 +588,7 @@ export default function NowStudioCaseStudy() {
               </Slot>
             </div>
 
-            <div className="flow-step">
+            <div className="flow-step" data-caption="Publishing step 5 of 6 — optional now SDK integration for analytics, IAP and telemetry">
               <div className="flow-no">05</div>
               <div className="flow-info">
                 <span className="flow-tag">SDK · optional</span>
@@ -559,7 +600,7 @@ export default function NowStudioCaseStudy() {
               </Slot>
             </div>
 
-            <div className="flow-step">
+            <div className="flow-step" data-caption="Publishing step 6 of 6 — upload the bundle, review every channel, publish at once">
               <div className="flow-no">06</div>
               <div className="flow-info">
                 <span className="flow-tag">Ship</span>
@@ -576,14 +617,14 @@ export default function NowStudioCaseStudy() {
         <div className="fig-block">
           <div className="fig-head">
             <span><b>FIG. 04</b> · IAP &amp; pricing matrix + templates</span>
-            <span className="accent">studio.now.gg / iaps</span>
+            <span className="accent" data-read-only>studio.now.gg / iaps</span>
           </div>
-          <div className="ship-row ship-row-wide">
+          <div className="ship-row ship-row-wide" data-caption="IAP and pricing matrix — bulk edit by region, saved as templates for the next launch">
             <Slot id="pricingTable" project="nowstudio" entry={nowstudioAssets.pricingTable} aspect="21:9">
               <div className="ph-grid"></div>
             </Slot>
             <div className="ship-meta">
-              <h4 className="ship-title">Bulk pricing across regions, saved once and reused.</h4>
+              <h4 className="ship-title" data-read-only>Bulk pricing across regions, saved once and reused.</h4>
               <p className="ship-caption">The IAP list with bulk pricing-by-region — devs edit a matrix, not a form. Inventory &amp; price columns save as <b>templates</b> that ride along to every subsequent launch the studio publishes.</p>
             </div>
           </div>
@@ -592,14 +633,14 @@ export default function NowStudioCaseStudy() {
         <div className="fig-block">
           <div className="fig-head">
             <span><b>FIG. 05</b> · roles &amp; permissions, per-app</span>
-            <span className="accent">studio.now.gg / team</span>
+            <span className="accent" data-read-only>studio.now.gg / team</span>
           </div>
-          <div className="ship-row ship-row-wide">
+          <div className="ship-row ship-row-wide" data-caption="Roles and permissions — QA, Finance, Marketing and Producer scopes, per app and per flow">
             <Slot id="rbac" project="nowstudio" entry={nowstudioAssets.rbac} aspect="21:9">
               <div className="ph-grid"></div>
             </Slot>
             <div className="ship-meta">
-              <h4 className="ship-title">Roles that map to real game-studio teams.</h4>
+              <h4 className="ship-title" data-read-only>Roles that map to real game-studio teams.</h4>
               <p className="ship-caption">QA, Finance, Marketing, Producer — permission scopes built around archetypes, per-app and per-flow. Unsafe defaults are impossible to choose accidentally.</p>
             </div>
           </div>
@@ -609,14 +650,15 @@ export default function NowStudioCaseStudy() {
 
       {/* §04 — OUTCOMES */}
       <section className="cs inv" id="impact" data-reveal>
-        <div className="sec-head">
-          <span className="num">§04</span>
-          <span className="ttl"><em>Outcomes,</em> not outputs.</span>
-          <span>signal · honest</span>
-        </div>
+        <SecHead
+          num="§04"
+          ttl={<><em>Outcomes,</em> not outputs.</>}
+          tag="signal · honest"
+          deck={<><b>7,000+ devs</b> publish self-serve to six storefronts; publishing went from 4&ndash;5 days to one sitting.</>}
+        />
 
         <p className="ctx-lede ctx-lede-intro">
-          Three measurable shifts after the rewrite: <b>developer adoption</b>, the <b>unit economics</b> of player IAP spend running through nowSDK, and the <b>multi-storefront reach</b> Studio unlocked for now.gg. Numbers below are the last clean reads at handover.
+          Three measurable shifts after the rewrite:<span data-read-only> <b>developer adoption</b>, the <b>unit economics</b> of player IAP spend running through nowSDK, and the <b>multi-storefront reach</b> Studio unlocked for now.gg. Numbers below are the last clean reads at handover.</span>
         </p>
 
         <div className="outcomes-stack">
@@ -681,28 +723,29 @@ export default function NowStudioCaseStudy() {
       {/* QUOTE */}
       <div className="quote-block">
         <p className="q">A platform should make the <em>complicated</em> thing feel like the <em>obvious</em> one.</p>
-        <p className="q-attr">— Studio&apos;s design north-star, taped above the Figma file</p>
+        <p className="q-attr" data-read-only>— Studio&apos;s design north-star, taped above the Figma file</p>
       </div>
 
       {/* MORE SURFACE AREA */}
-      <section className="cs" id="more" data-reveal>
-        <div className="sec-head">
-          <span className="num">§05</span>
-          <span className="ttl">More <em>surface area.</em></span>
-          <span>Analytics · Test links · Discord bot</span>
-        </div>
+      <section className="cs" id="more" data-reveal data-tone="outcome">
+        <SecHead
+          num="§05"
+          ttl={<>More <em>surface area.</em></>}
+          tag="Analytics · Test links · Discord bot"
+          deck={<>The listing devs already filled in feeds a hosted <b>Webshop</b>; a Discord bot and analytics close the loop.</>}
+        />
 
         <div className="fig-block">
           <div className="fig-head">
             <span><b>FIG. 06</b> · webshop &amp; testers</span>
-            <span className="accent">studio.now.gg / webshop</span>
+            <span className="accent" data-read-only>studio.now.gg / webshop</span>
           </div>
-          <div className="ship-row">
+          <div className="ship-row" data-caption="Webshop and testers — the store listing auto-populates a hosted Webshop; testers get a scoped build link">
             <Slot id="testFlow" project="nowstudio" entry={nowstudioAssets.testFlow} aspect="21:9">
               <div className="ph-grid"></div>
             </Slot>
             <div className="ship-meta">
-              <h4 className="ship-title">A ready-made Webshop, built from the store listing devs already filled in.</h4>
+              <h4 className="ship-title" data-read-only>A ready-made Webshop, built from the store listing devs already filled in.</h4>
               <p className="ship-caption">The same listing assets devs uploaded for their app — icon, screenshots, description, IAP catalogue — auto-populate a hosted <b>Webshop template</b> for their game. One config doubles as a direct-to-player storefront. Inviting <b>testers</b> uses the same surface: add emails, scope a build, ship a link.</p>
             </div>
           </div>
@@ -711,14 +754,14 @@ export default function NowStudioCaseStudy() {
         <div className="fig-block">
           <div className="fig-head">
             <span><b>FIG. 07</b> · discord bot configuration</span>
-            <span className="accent">studio.now.gg / integrations</span>
+            <span className="accent" data-read-only>studio.now.gg / integrations</span>
           </div>
-          <div className="ship-row">
+          <div className="ship-row" data-caption="Discord bot setup — connect a server, pick a channel, auto-post release notes">
             <Slot id="discordBot" project="nowstudio" entry={nowstudioAssets.discordBot} aspect="21:9">
               <div className="ph-grid"></div>
             </Slot>
             <div className="ship-meta">
-              <h4 className="ship-title">Traffic acquisition without leaving the dashboard.</h4>
+              <h4 className="ship-title" data-read-only>Traffic acquisition without leaving the dashboard.</h4>
               <p className="ship-caption">Setup wizard — connect server, pick channel, configure auto-posts. The Discord bot turns release notes into traffic.</p>
             </div>
           </div>
@@ -727,14 +770,14 @@ export default function NowStudioCaseStudy() {
         <div className="fig-block">
           <div className="fig-head">
             <span><b>FIG. 08</b> · analytics dashboard</span>
-            <span className="accent">studio.now.gg / analytics</span>
+            <span className="accent" data-read-only>studio.now.gg / analytics</span>
           </div>
-          <div className="ship-row">
+          <div className="ship-row" data-caption="Analytics — DAU, sessions, IAP revenue and retention with a per-channel breakdown">
             <Slot id="analytics" project="nowstudio" entry={nowstudioAssets.analytics} aspect="21:9">
               <div className="ph-grid"></div>
             </Slot>
             <div className="ship-meta">
-              <h4 className="ship-title">Real-time signal that closes the publish loop.</h4>
+              <h4 className="ship-title" data-read-only>Real-time signal that closes the publish loop.</h4>
               <p className="ship-caption">DAU, sessions, IAP revenue and retention — time-range filter, headline cards, retention chart and per-channel breakdown.</p>
             </div>
           </div>
@@ -743,15 +786,21 @@ export default function NowStudioCaseStudy() {
 
       {/* REFLECTION */}
       <section className="cs inv" id="reflect" data-reveal>
-        <div className="sec-head">
-          <span className="num">§06</span>
-          <span className="ttl">What I&apos;d <em>do again,</em> what I wouldn&apos;t.</span>
-          <span>Honest self-review</span>
-        </div>
+        <SecHead
+          num="§06"
+          ttl={<>What I&apos;d <em>do again,</em> what I wouldn&apos;t.</>}
+          tag="Honest self-review"
+          deck={<>I&apos;d design the <b>unit of work</b> again, and trust clean UI in branchy domains less.</>}
+        />
 
         <p className="ctx-lede ctx-lede-intro">
-          PMs took the major calls; my job was to surface the alternatives, run the testing rounds, and ship the option they chose. And v1 didn&apos;t start from zero — it sat on top of a legacy Studio v0, the <b>Float</b> multi-brand DS, and Float Studio (the platform layer I&apos;d shipped earlier). Listed below: what worked, and what I&apos;d push harder on next time.
+          <span data-read-only>PMs took the major calls; my job was to surface the alternatives, run the testing rounds, and ship the option they chose. And v1 didn&apos;t start from zero — it sat on top of a legacy Studio v0, the <b>Float</b> multi-brand DS, and Float Studio (the platform layer I&apos;d shipped earlier). </span>Listed below: what worked, and what I&apos;d push harder on next time.
         </p>
+
+        <div className="fig-block" data-caption="Pricing and inventory template — saved once, reused on every launch a studio publishes after">
+          <div className="fig-head"><span><b>FIG. 09</b> · the template that outlived the flow</span><span className="accent" data-read-only>studio.now.gg / iaps</span></div>
+          <Slot id="pricingTemplate" project="nowstudio" entry={nowstudioAssets.pricingTemplate} aspect="16:9"><div className="ph-grid"></div></Slot>
+        </div>
 
         <div className="reflect-stack">
           <article className="reflect-card reflect-pos">

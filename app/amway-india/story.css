@@ -1,0 +1,11 @@
+/* Amway India — page-specific story layer. Scoped under .cs-amway; tokens and sizes reused from globals. */
+
+/* Recap plate in the reflection chapter sits between the intro and the two cards. */
+.cs-amway .reflect-recap { margin: 0 0 64px; }
+.cs-page.cs-amway[data-mode="skim"] .reflect-recap { margin-bottom: 40px; }
+
+/* Skim: the six reflection titles read as one line per card; the numbered list (whose bodies fold) hides
+   until the chapter is expanded, so no orphan "01 / 02 / 03" markers are left behind. */
+.cs-amway .reflect-skim { display: none; margin: 0; font-size: 14px; line-height: 1.6; color: var(--ink-2); max-width: 64ch; }
+.cs-page.cs-amway[data-mode="skim"] section.cs:not([data-expanded="true"]) .reflect-skim { display: block; }
+.cs-page.cs-amway[data-mode="skim"] section.cs:not([data-expanded="true"]) .reflect-list { display: none; }

@@ -29,7 +29,7 @@ const WPM = 220;
 
 // Blocks that fold in Skim mode. Pages can add data-read-only to anything else.
 export const SKIM_HIDDEN =
-  ".ctx-side, .fig-intro-body, .dec-row-body, .reflect-item-body, .flow-body, .ship-caption, .stat-sub, .outcome-body, .pillar p, .iter-text p, .tl-step p, .tl-step ul, .lede-sub, .stats-foot, .step-caption .body, .decision .dbody, .constraint-list, .cs-pull, [data-read-only]";
+  ".ctx-side, .fig-intro-body, .dec-row-body, .reflect-item-body, .flow-body, .ship-caption, .stat-sub, .outcome-body, .pillar p, .iter-text p, .tl-step p, .tl-step ul, .lede-sub, .stats-foot, .step-caption .body, .decision .dbody, .constraint-list, .cs-pull, .ctx-lede ~ .ctx-lede, [data-read-only]";
 
 /* Tone from the section id first (spec map), then from the title. data-tone on the section overrides. */
 function toneFor(id: string, label: string): Tone {
@@ -80,7 +80,8 @@ export default function StoryShell() {
   /* ---------- scan the page (in a frame callback), wire tilt/lightbox/count-up ---------- */
   useEffect(() => {
     const cleanups: Array<() => void> = [];
-    const raf = requestAnimationFrame(() => {
+    // Deferred to a timer (not rAF) so a page opened in a background tab still initialises.
+    const timer = setTimeout(() => {
       const root = document.querySelector<HTMLElement>(".cs-page");
       rootRef.current = root;
       if (!root) return;
@@ -109,8 +110,8 @@ export default function StoryShell() {
       }
 
       // reading time
-      const full = Math.max(1, Math.round(countWords(root) / WPM));
-      const skim = Math.max(1, Math.round(countWords(root, SKIM_HIDDEN) / WPM));
+      const full = Math.max(1, Math.round(countWords(root, "[data-skim-only]") / WPM));
+      const skim = Math.max(1, Math.round(countWords(root, `${SKIM_HIDDEN}, [data-full-only]`) / WPM));
       setMins({ skim, full });
 
       // mode: URL param wins, then this session's choice; never across visits
@@ -141,7 +142,8 @@ export default function StoryShell() {
       );
       const looksLikeId = (t: string) => /^[a-z0-9]+([A-Z][a-z0-9]*)+$/.test(t) || /^[a-z0-9_-]+$/.test(t);
       const list: Fig[] = imgs.map((img) => {
-        const explicit = img.closest<HTMLElement>("[data-caption]")?.dataset.caption;
+        const inScrubber = !!img.closest(".scrubber");
+        const explicit = inScrubber ? "" : img.closest<HTMLElement>("[data-caption]")?.dataset.caption;
         const block = img.closest(".fig-block, .dec-row, .flow-step, .ship-row, .iter-row, .outcome-card, .evo-split, .scrubber");
         const inBlock = block
           ?.querySelector(".fig-head span, .dec-row-name, .flow-title, .ship-title, .iter-label, .fig-intro-title, .step-caption .title, .scrubber-title")
@@ -154,7 +156,8 @@ export default function StoryShell() {
           heading = before.length ? before[before.length - 1].textContent?.trim() || "" : "";
         }
         const alt = img.alt && !looksLikeId(img.alt) ? img.alt : "";
-        return { src: img.currentSrc || img.src, alt: img.alt, caption: cleanLabel(explicit || inBlock || alt || heading || "") };
+        const caption = inScrubber ? alt || inBlock || heading : explicit || inBlock || alt || heading;
+        return { src: img.currentSrc || img.src, alt: img.alt, caption: cleanLabel(caption || "") };
       });
       setFigs(list);
 
@@ -242,7 +245,7 @@ export default function StoryShell() {
     });
 
     return () => {
-      cancelAnimationFrame(raf);
+      clearTimeout(timer);
       cleanups.forEach((fn) => fn());
       document.documentElement.style.removeProperty("--story-chapters");
     };
