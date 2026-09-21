@@ -549,7 +549,7 @@ html[data-theme] body {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-top: 1px solid var(--line);
   border-left: 1px solid var(--line);
 }
@@ -598,7 +598,7 @@ html[data-theme] body {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(24px, 3vw, 40px) clamp(20px, 2.5vw, 32px);
 }
 .hm-tile.is-wide { grid-column: 1 / -1; }
@@ -718,7 +718,7 @@ html[data-theme] body {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(16px, 2vw, 24px);
 }
 .hm-card {
@@ -741,7 +741,8 @@ html[data-theme] body {
   border-radius: 14px;
   background: var(--paper-2);
   border: 1px dashed var(--line-2);
-  min-height: 118px;
+  height: 124px;
+  overflow: hidden;
   justify-content: center;
 }
 .hm-demo-label {
@@ -821,11 +822,13 @@ html[data-theme] body {
   gap: 8px;
   margin-top: 14px;
   font-family: var(--f-mono);
-  font-size: 13px;
+  font-size: 12px;
   color: var(--ink);
   min-height: 24px;
+  min-width: 0;
+  overflow: hidden;
 }
-.hm-term-prompt { color: var(--accent); }
+.hm-term-prompt { flex: 0 0 auto; color: var(--accent); }
 .hm-term-type {
   display: inline-block;
   max-width: 0;
@@ -833,8 +836,9 @@ html[data-theme] body {
   white-space: nowrap;
   transition: max-width 1.6s steps(28, end);
 }
-.hm-card:hover .hm-term-type { max-width: 320px; }
+.hm-card:hover .hm-term-type { max-width: calc(100% - 28px); }
 .hm-term-caret {
+  flex: 0 0 auto;
   width: 8px;
   height: 16px;
   background: var(--accent);
@@ -851,6 +855,7 @@ html[data-theme] body {
 .hm-slider-track input[type="range"] {
   -webkit-appearance: none;
   appearance: none;
+  display: block;
   width: 100%;
   height: 8px;
   border-radius: 999px;
@@ -922,8 +927,10 @@ html[data-theme] body {
 .hm-tick:last-child { align-items: flex-end; }
 .hm-tick:first-child .hm-tick-dot,
 .hm-tick:last-child .hm-tick-dot { align-self: center; }
-.hm-tick:first-child { transform: translateX(-8px); }
-.hm-tick:last-child { transform: translateX(8px); }
+/* Ticks already sit at the true thumb centres (inset by half the thumb on each side);
+   only the year labels are pulled inward so they stay inside the track. */
+.hm-tick:first-child .hm-tick-year { transform: translateX(6px); }
+.hm-tick:last-child .hm-tick-year { transform: translateX(-6px); }
 
 .hm-slider-card {
   position: relative;
@@ -1110,7 +1117,7 @@ html[data-theme] body {
    Responsive
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
-  .hm-proof { grid-template-columns: repeat(2, 1fr); }
+  .hm-proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hm-method-grid { grid-template-columns: 1fr; }
   .hm-about { grid-template-columns: 1fr; }
   .hm-about-photo-wrap { position: static; max-width: 360px; }
@@ -1468,7 +1475,7 @@ html[data-theme] body {
 .ab-photo-col .hm-about-photo { max-width: 380px; margin-left: auto; }
 .ab-meta {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px 24px;
   margin: 8px 0 0;
   padding-top: 22px;
@@ -1487,7 +1494,7 @@ html[data-theme] body {
 }
 .ab-row dt { font-weight: 600; }
 .ab-row dd { margin: 0; color: var(--ink-2); font-size: 17px; max-width: 64ch; }
-.ab-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 24px); }
+.ab-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
 .ab-card { position: relative; }
 .ab-card-glyph {
   display: grid;
