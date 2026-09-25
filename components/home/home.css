@@ -1695,6 +1695,9 @@ html[data-theme="dark"] .atmos { mix-blend-mode: screen; opacity: 0.85; }
   -webkit-backdrop-filter: blur(10px);
   box-shadow: var(--shadow);
 }
+/* No flex here: the button centres its single line natively, like the jump chips beside
+   it, so label + time share one baseline and the whole TL;DR row reads on one line.
+   (Baseline-aligned flex packed the line at the top of the 32px pill.) */
 .story-mode button {
   height: 32px;
   padding: 0 12px;
@@ -1703,13 +1706,11 @@ html[data-theme="dark"] .atmos { mix-blend-mode: screen; opacity: 0.85; }
   font-weight: 600;
   color: var(--ink-2);
   cursor: pointer;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
   transition: background .25s, color .25s;
   white-space: nowrap;
 }
-.story-mode button span { font-family: var(--f-mono); font-size: 10.5px; font-weight: 400; color: var(--ink-3); }
+/* 3px + the word space = the old 6px gap */
+.story-mode button span { margin-left: 3px; font-family: var(--f-mono); font-size: 10.5px; font-weight: 400; color: var(--ink-3); }
 .story-mode button.is-on { background: var(--ink); color: var(--paper); }
 .story-mode button.is-on span { color: var(--paper); opacity: .7; }
 
