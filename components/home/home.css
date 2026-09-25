@@ -280,7 +280,7 @@ html[data-theme] body {
 }
 
 /* --------------------------------------------------------------------------
-   Toggle — a real switch. Inline size matches the headline x-height.
+   Toggle — a real switch. The inline one is seated like a round letter.
    -------------------------------------------------------------------------- */
 .hm-toggle {
   --w: 56px; --h: 32px; --pad: 3px;
@@ -299,33 +299,78 @@ html[data-theme] body {
   vertical-align: middle;
   flex: 0 0 auto;
 }
-.hm-toggle.is-on { background: var(--accent); border-color: var(--accent); justify-content: flex-end; }
-.hm-toggle--sm { --w: 46px; --h: 26px; --pad: 2px; }
-.hm-toggle--inline {
-  --w: 1.55em; --h: 0.86em; --pad: 0.06em;
-  margin-left: 0.18em;
-  vertical-align: -0.02em;
-  border-width: 0.03em;
+/* Knob travel = track width - track height (padding and border cancel out), for every size. */
+.hm-toggle {
+  justify-content: flex-start;
+  box-shadow: inset 0 1px 2px rgba(20, 20, 20, 0.14);
+  --x: 0px;
+  --s: 1;
 }
+.hm-toggle.is-on,
+html[data-theme="dark"] .hm-toggle[data-theme-bound] {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.22);
+  --x: calc(var(--w) - var(--h));
+}
+.hm-toggle--sm { --w: 46px; --h: 26px; --pad: 2px; }
 .hm-toggle-knob {
+  position: relative;
   display: grid;
   place-items: center;
   height: 100%;
   aspect-ratio: 1;
   border-radius: 999px;
-  background: var(--paper);
-  box-shadow: 0 1px 2px rgba(0,0,0,0.25), 0 3px 8px -2px rgba(0,0,0,0.25);
+  background: #fffdf7;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22), 0 4px 10px -3px rgba(0, 0, 0, 0.28);
+  transform: translateX(var(--x)) scale(var(--s));
+  transition: transform 0.5s cubic-bezier(0.34, 1.4, 0.64, 1);
 }
-.hm-toggle--inline .hm-toggle-knob { background: #fffdf7; }
-.hm-toggle-glyph {
-  font-size: 0.55em;
-  line-height: 1;
-  color: var(--ink);
+.hm-toggle:hover { --s: 1.06; }
+.hm-toggle:active { --s: 0.94; }
+.hm-toggle-icon {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.55s cubic-bezier(0.34, 1.4, 0.64, 1);
 }
-.hm-toggle--sm .hm-toggle-glyph { font-size: 12px; }
-.hm-toggle--inline .hm-toggle-glyph { font-size: 0.42em; color: #141414; }
-.hm-toggle:hover .hm-toggle-knob { transform: scale(1.06); }
-.hm-h1-toggle { display: inline-block; white-space: nowrap; }
+.hm-toggle-icon svg { width: 58%; height: 58%; display: block; }
+.hm-toggle-icon.is-sun { color: #d4901a; }
+.hm-toggle-icon.is-moon { color: #1f3a2d; opacity: 0; transform: rotate(-120deg) scale(0.4); }
+.hm-toggle.is-on .hm-toggle-icon.is-sun,
+html[data-theme="dark"] .hm-toggle[data-theme-bound] .hm-toggle-icon.is-sun { opacity: 0; transform: rotate(120deg) scale(0.4); }
+.hm-toggle.is-on .hm-toggle-icon.is-moon,
+html[data-theme="dark"] .hm-toggle[data-theme-bound] .hm-toggle-icon.is-moon { opacity: 1; transform: none; }
+
+/* Inline headline toggle, seated like a round letter in Bricolage Grotesque (opsz 96):
+   height = cap height 0.663em + the round-letter overshoot 0.022em above and below;
+   its bottom sits on the baseline (the button is out of flow, so the wrapper's baseline
+   is its bottom margin edge) and dips 0.022em below it like an "o"; the gap before it
+   is one word space (0.21em). Width keeps a 1.72 : 1 pill. */
+.hm-nowrap { white-space: nowrap; }
+.hm-h1-toggle {
+  position: relative;
+  display: inline-block;
+  vertical-align: baseline;
+  width: 1.217em;
+  height: 0.707em;
+  margin-left: 0.21em;
+  margin-bottom: -0.022em;
+}
+.hm-toggle--inline {
+  --w: 1.217em; --h: 0.707em; --pad: 0.056em;
+  position: absolute;
+  inset: 0;
+  border-width: 0.022em;
+  box-shadow: inset 0 0.012em 0.035em rgba(20, 20, 20, 0.16);
+}
+html[data-theme="dark"] .hm-toggle--inline[data-theme-bound],
+.hm-toggle--inline.is-on { box-shadow: inset 0 0.014em 0.04em rgba(0, 0, 0, 0.24); }
+.hm-toggle--inline .hm-toggle-knob {
+  box-shadow: 0 0.012em 0.024em rgba(0, 0, 0, 0.2), 0 0.05em 0.11em -0.03em rgba(0, 0, 0, 0.3);
+}
 
 /* --------------------------------------------------------------------------
    Nav
@@ -358,28 +403,20 @@ html[data-theme] body {
   letter-spacing: -0.02em;
   justify-self: start;
 }
-.hm-brand-mark {
-  position: relative;
-  width: 26px;
-  height: 26px;
-  border-radius: 8px;
-  background: var(--ink);
-  overflow: hidden;
+/* The ZI monogram from v1 (public/images/profile/Logo.svg), masked and filled with the
+   theme ink so it reads on paper, on dark, and over the shader. */
+.hm-brand-logo {
+  width: 34px;
+  height: 34px;
   flex: 0 0 auto;
+  background: var(--ink);
+  -webkit-mask: url(/images/profile/Logo.svg) center / contain no-repeat;
+  mask: url(/images/profile/Logo.svg) center / contain no-repeat;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s;
 }
-.hm-brand-mark span {
-  position: absolute;
-  left: 6px;
-  right: 6px;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--paper);
-  transition: transform 0.4s var(--ease-out);
-}
-.hm-brand-mark span:first-child { top: 8px; }
-.hm-brand-mark span:last-child { bottom: 8px; background: var(--accent); }
-.hm-brand:hover .hm-brand-mark span:first-child { transform: translateX(3px); }
-.hm-brand:hover .hm-brand-mark span:last-child { transform: translateX(-3px); }
+.hm-brand:hover .hm-brand-logo { transform: rotate(-14deg) scale(1.06); }
+.hm-brand:hover .hm-brand-name { color: var(--accent); }
+.hm-brand-name { transition: color 0.3s; }
 .hm-brand-name { font-size: 15px; }
 
 .hm-seg {
@@ -599,7 +636,7 @@ html[data-theme] body {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(24px, 3vw, 40px) clamp(20px, 2.5vw, 32px);
+  gap: clamp(56px, 5.2vw, 80px) clamp(28px, 3vw, 48px);
 }
 .hm-tile.is-wide { grid-column: 1 / -1; }
 .hm-tile-link { display: block; color: inherit; }
@@ -693,7 +730,7 @@ html[data-theme] body {
   max-width: 60ch;
 }
 .hm-earlier {
-  margin-top: clamp(32px, 4vw, 56px);
+  margin-top: clamp(48px, 5vw, 72px);
   display: flex;
   flex-wrap: wrap;
   align-items: center;

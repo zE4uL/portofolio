@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode, type MouseEvent } from "react";
 import { motion, useMotionValue, useSpring, useInView, animate, useReducedMotion } from "framer-motion";
+import { Moon, Sun } from "lucide-react";
 
 /* ---------- Magnetic: element leans toward the cursor and springs back ---------- */
 export function Magnetic({
@@ -80,17 +81,24 @@ export function CountUp({
   );
 }
 
-/* ---------- Toggle: a real switch, used inline in the headline and in the nav ---------- */
+/* ---------- Toggle: a real switch, used inline in the headline and in the nav ----------
+   Theme-bound toggles take their visual state from <html data-theme>, which the boot
+   script sets before first paint. So a dark-mode visitor sees the knob on the moon side
+   from frame one (no hydration flip), and the knob slide + sun/moon swap are CSS
+   transitions that only run when the theme actually changes. */
 export function Toggle({
   on,
   onChange,
   label,
   size = "md",
+  themeBound = false,
 }: {
   on: boolean;
   onChange: () => void;
   label: string;
   size?: "md" | "sm" | "inline";
+  /** Read the on/off look from html[data-theme="dark"] instead of the `on` prop. */
+  themeBound?: boolean;
 }) {
   return (
     <button
@@ -99,18 +107,19 @@ export function Toggle({
       aria-checked={on}
       aria-label={label}
       title={label}
-      className={`hm-toggle hm-toggle--${size}${on ? " is-on" : ""}`}
+      className={`hm-toggle hm-toggle--${size}${!themeBound && on ? " is-on" : ""}`}
+      data-theme-bound={themeBound ? "" : undefined}
       onClick={onChange}
     >
-      <motion.span
-        className="hm-toggle-knob"
-        layout
-        transition={{ type: "spring", stiffness: 500, damping: 30 }}
-      >
-        <span className="hm-toggle-glyph" aria-hidden="true">
-          {on ? "☾" : "☀"}
+      <span className="hm-toggle-knob">
+        <span className="hm-toggle-icon is-sun" aria-hidden="true">
+          <Sun strokeWidth={2.25} />
         </span>
-      </motion.span>
+        <span className="hm-toggle-icon is-moon" aria-hidden="true">
+          {/* Outline, same weight as the sun: a filled crescent on the cream knob reads as an eye. */}
+          <Moon strokeWidth={2.25} />
+        </span>
+      </span>
     </button>
   );
 }

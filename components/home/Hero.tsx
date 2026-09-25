@@ -61,9 +61,12 @@ export default function Hero({ theme, onToggleTheme }: Props) {
           >
             <Image src="/images/profile/ziaul.jpg" alt="" width={112} height={112} priority />
           </motion.span>{" "}
-          design AI products and the <em>design systems</em> that ship them
-          <span className="hm-h1-toggle">
-            <Toggle on={theme === "dark"} onChange={onToggleTheme} label="Toggle dark mode" size="inline" />
+          design AI products and the <em>design systems</em> that ship{" "}
+          <span className="hm-nowrap">
+            them
+            <span className="hm-h1-toggle">
+              <Toggle on={theme === "dark"} onChange={onToggleTheme} label="Toggle dark mode" size="inline" themeBound />
+            </span>
           </span>
         </motion.h1>
 

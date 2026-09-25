@@ -115,10 +115,7 @@ export default function Nav({ theme, onToggleTheme, page = "home", center, right
       <header className={`hm-nav${scrolled ? " is-scrolled" : ""}${page === "case" ? " hm-nav--case" : ""}`}>
         <div className="hm-wrap hm-nav-row">
           <Link href={isHome ? "#top" : "/"} className="hm-brand" aria-label="Ziaul Islam, home">
-            <span className="hm-brand-mark" aria-hidden="true">
-              <span />
-              <span />
-            </span>
+            <span className="hm-brand-logo" aria-hidden="true" />
             <span className="hm-brand-name">Ziaul Islam</span>
           </Link>
 
@@ -161,7 +158,7 @@ export default function Nav({ theme, onToggleTheme, page = "home", center, right
                 Resume
               </Link>
             )}
-            <Toggle on={theme === "dark"} onChange={onToggleTheme} label="Toggle dark mode" size="sm" />
+            <Toggle on={theme === "dark"} onChange={onToggleTheme} label="Toggle dark mode" size="sm" themeBound />
             <button
               type="button"
               className={`hm-burger${open ? " is-open" : ""}`}
