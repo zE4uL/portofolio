@@ -1716,7 +1716,8 @@ html[data-theme="dark"] .hm-toggle--inline[data-theme-bound],
    interactions, lightbox, compare, reveal choreography
    ========================================================================== */
 
-/* atmosphere canvas */
+/* atmosphere canvas. Light: the shader draws the finished lift (normal blend, full opacity).
+   Dark: an additive glow. Keep these in step with the two branches in ShaderAtmosphere. */
 .atmos {
   position: fixed;
   inset: 0;
@@ -1724,8 +1725,6 @@ html[data-theme="dark"] .hm-toggle--inline[data-theme-bound],
   height: 100dvh;
   z-index: -1;
   pointer-events: none;
-  mix-blend-mode: multiply;
-  opacity: 0.9;
 }
 html[data-theme="dark"] .atmos { mix-blend-mode: screen; opacity: 0.85; }
 .site.has-atmos::before { opacity: 0.35; }
