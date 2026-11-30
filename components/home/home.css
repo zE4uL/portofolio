@@ -1205,6 +1205,7 @@ html[data-theme="dark"] .hm-toggle--inline[data-theme-bound],
 .cs-page .hero-cs,
 .cs-page section.cs,
 .cs-page .tldr,
+.cs-page .case-contact,
 .cs-page .next-cs,
 .cs-page footer.cs-foot {
   padding-left: max(var(--gutter), calc((100% - var(--measure)) / 2));
@@ -1293,6 +1294,105 @@ html[data-theme="dark"] .hm-toggle--inline[data-theme-bound],
 .cs-page .tldr-cell--outcome dd { color: var(--ink); }
 .cs-page .tldr-head h2 { font-family: var(--f-display); font-weight: 600; font-size: 22px; }
 .cs-page .tldr-read { color: var(--ink-3); letter-spacing: .1em; }
+/* once the Skim / Full switch is in the head it states both read times, counted from the
+   page itself; the static estimate is only the no-JS fallback */
+.cs-page .tldr-head:has(.story-jumps .story-mode) .tldr-read { display: none; }
+
+/* TL;DR · the calls behind it: each decision with its reason, a jump to the chapter that argues it */
+.cs-page .tldr-calls { margin-top: clamp(20px, 2.4vw, 28px); }
+.cs-page .tldr-calls-head {
+  margin: 0 0 12px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.cs-page .tldr-calls-head span { color: var(--ink-2); }
+.cs-page .tldr-calls-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.cs-page .tldr-calls-list li { display: flex; }
+.cs-page .tldr-call {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color .25s, background .25s;
+}
+.cs-page .tldr-call:hover { border-color: var(--ink); background: var(--paper-2); }
+.cs-page .tldr-call:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.cs-page .tldr-call-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: .08em;
+  color: var(--ink-3);
+}
+.cs-page .tldr-call-go { display: inline-block; transition: color .25s, transform .25s var(--ease-out); }
+.cs-page .tldr-call:hover .tldr-call-go { color: var(--accent); transform: translateX(2px); }
+.cs-page .tldr-call-what {
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+.cs-page .tldr-call-why { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+@media (max-width: 900px) { .cs-page .tldr-calls-list { grid-template-columns: minmax(0, 1fr); } }
+
+/* end of case: the contact path, right before the next-case page turn */
+.cs-page .case-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+  padding-top: clamp(48px, 6vw, 80px);
+  padding-bottom: clamp(48px, 6vw, 80px);
+  border-top: 1px solid var(--line);
+}
+.cs-page .case-contact-copy { max-width: 640px; }
+.cs-page .case-contact-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.cs-page .case-contact-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.cs-page .case-contact h2 {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 600;
+  font-size: clamp(26px, 3vw, 36px);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.cs-page .case-contact-sub { margin: 12px 0 0; font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+.cs-page .case-contact-sub a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.cs-page .case-contact-sub a:hover { text-decoration-color: var(--accent); }
+.cs-page .case-contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
 /* sections: compact rhythm */
 .cs-page section.cs {
@@ -1632,18 +1732,48 @@ html[data-theme="dark"] .atmos { mix-blend-mode: screen; opacity: 0.85; }
 
 /* --------------------------------------------------------------------------
    Chapter rail (desktop)
+   At rest it is a column of dots in the margin, so it never sits on the copy
+   (the nav's running head already names the chapter). Hover or keyboard focus
+   opens the labels and the Skim / Full switch on their own surface.
    -------------------------------------------------------------------------- */
 .rail {
   position: fixed;
-  right: 22px;
+  right: 14px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 40;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 18px;
+  padding: 6px 8px;
+  border-radius: 22px;
   max-height: calc(100dvh - 160px);
+  transition: background .25s, box-shadow .25s;
+}
+.rail:hover,
+.rail:focus-within {
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+}
+.rail > .story-mode {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity .2s, transform .3s var(--ease-out), visibility 0s linear .3s;
+}
+/* bridges the gap, so moving from the dots up to the switch keeps it open */
+.rail > .story-mode::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; }
+.rail:hover > .story-mode,
+.rail:focus-within > .story-mode {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity .2s, transform .3s var(--ease-out), visibility 0s;
 }
 .rail-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
 .rail-item button {
@@ -1680,9 +1810,14 @@ html[data-theme="dark"] .atmos { mix-blend-mode: screen; opacity: 0.85; }
   transition: max-width .4s var(--ease-out), opacity .3s;
   color: var(--ink-2);
 }
-.rail-item.is-active .rail-label,
-.rail:hover .rail-label { max-width: 240px; opacity: 1; }
+.rail:hover .rail-label,
+.rail:focus-within .rail-label { max-width: 300px; opacity: 1; }
 .rail-item.is-active .rail-label { color: var(--ink); font-weight: 600; }
+/* a margin wide enough for the labels: keep "you are here" and the switch open at rest */
+@media (min-width: 1800px) {
+  .rail-item.is-active .rail-label { max-width: 300px; opacity: 1; }
+  .rail > .story-mode { opacity: 1; visibility: visible; transform: none; }
+}
 
 /* skim / full segmented control */
 .story-mode {
@@ -2046,7 +2181,7 @@ html[data-theme="dark"] .story-dock-mode:not(.is-skim), html[data-theme="dark"] 
 .rail-item.tone-decide .rail-dot { font-size: 10px; }
 .rail-item.is-past.tone-decide .rail-dot, .rail-item.is-past.tone-outcome .rail-dot { background: transparent; }
 .rail-item.is-active.tone-decide .rail-dot, .rail-item.is-active.tone-outcome .rail-dot { color: var(--ink); background: transparent; transform: scale(1.25); }
-@media (max-width: 1400px) { .rail { right: 12px; } }
+@media (max-width: 1400px) { .rail { right: 4px; } }
 
 /* segmented progress: one notch per chapter */
 .hm-nav--case .hm-nav-progress {

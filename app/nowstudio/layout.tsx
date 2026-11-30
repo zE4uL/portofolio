@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "nowStudio — developer platform for cloud gaming",
+  title: "nowStudio — self-serve publishing for game developers",
   description:
-    "nowStudio, the developer-facing platform behind now.gg — SDK onboarding, build pipelines, and analytics for 7K+ game studios. Honest reflection on what shipped vs. what didn't.",
+    "Case study: lead product designer on now.gg’s developer platform across three overhauls. One upload reaches six storefronts, 7,000+ developers and 60+ studios publish through it, and time to publish went from 4–5 days to one sitting.",
   alternates: { canonical: "/nowstudio" },
   openGraph: {
-    title: "nowStudio — developer platform for cloud gaming · Ziaul Islam",
+    title: "nowStudio — self-serve publishing for game developers · Ziaul Islam",
     description:
-      "Developer-facing platform behind now.gg — SDK onboarding, build pipelines, analytics.",
+      "Lead designer across three overhauls. One upload, six storefronts; publishing went from 4–5 days to one sitting.",
     url: "/nowstudio",
     type: "article",
   },

@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { Slot } from "@/components/assets/Slot";
 import { HeroDeck, deckFromAssets } from "@/components/case-study/HeroDeck";
 import Tldr from "@/components/case-study/Tldr";
+import CaseContact from "@/components/case-study/CaseContact";
 import CaseStudyChrome from "@/components/case-study/CaseStudyChrome";
 import SecHead from "@/components/case-study/SecHead";
 import FlowScrubber, { type ScrubStep } from "@/components/case-study/FlowScrubber";
@@ -76,7 +77,7 @@ export default function FloatCaseStudy() {
 
       <section className="hero-cs">
         <div className="breadcrumb">
-          <span>§03</span><span className="sep">/</span>
+          <span>Case 03</span><span className="sep">/</span>
           <span>Selected Work</span><span className="sep">/</span>
           <b>Float</b><span className="sep">/</span>
           <span className="accent">2023 → Now</span>
@@ -148,6 +149,11 @@ export default function FloatCaseStudy() {
 
       <Tldr
         readMinutes={9}
+        calls={[
+          { call: "Split parent from child with one product live.", why: "Splitting later never goes well. The inherited base is why Gameroom became designable in about two days.", chapter: "decisions", num: "§05" },
+          { call: "Tokenise before Figma had Variables.", why: "When Variables shipped, every component already pointed at a named token, so migration was re-binding, not redesign.", chapter: "decisions", num: "§05" },
+          { call: "Govern by call, not by RFC.", why: "Five designers who talk daily got the quality a written process buys, without its friction.", chapter: "decisions", num: "§05" },
+        ]}
         problem={<>In 2023 two now.gg products were already drifting apart visually, with two more on the way, and every new surface restarted from scratch.</>}
         role={<>Lead and sole DS designer. 3 of 4 child libraries shipped solo. Governance by call with the Principal Designer and product leads.</>}
         shipped={<>One parent library plus four children: about 100 tokens, 100+ icons, 200+ components and blueprint docs.</>}
@@ -755,10 +761,12 @@ export default function FloatCaseStudy() {
         </div>
       </section>
 
+      <CaseContact />
+
       {/* NEXT */}
       <Link className="next-cs" href="/bluestacks">
-        <div className="sub">— NEXT &nbsp; <b>04 / 06</b> &nbsp; — &nbsp; BlueStacks · four years, ten surfaces</div>
-        <div className="next-title">A <em>four-year tenure</em> across ten surfaces<span className="arrow">→</span></div>
+        <div className="sub">— NEXT &nbsp; ·  &nbsp; <b>Case 04</b> &nbsp; — &nbsp; Selected Work · 2021 → 2025</div>
+        <div className="next-title">BlueStacks &nbsp; — &nbsp; <em>four years, ten surfaces</em><span className="arrow">↗</span></div>
       </Link>
 
       <footer className="cs-foot">

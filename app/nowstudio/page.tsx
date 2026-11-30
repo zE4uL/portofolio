@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import { Slot } from "@/components/assets/Slot";
 import { HeroDeck, deckFromAssets } from "@/components/case-study/HeroDeck";
 import Tldr from "@/components/case-study/Tldr";
+import CaseContact from "@/components/case-study/CaseContact";
 import CaseStudyChrome from "@/components/case-study/CaseStudyChrome";
 import SecHead from "@/components/case-study/SecHead";
 import Compare from "@/components/case-study/Compare";
@@ -85,7 +86,7 @@ export default function NowStudioCaseStudy() {
 
       <section className="hero-cs">
         <div className="breadcrumb">
-          <span>Case 03</span><span className="sep">/</span>
+          <span>Case 02</span><span className="sep">/</span>
           <span>Selected Work</span><span className="sep">/</span>
           <b>now Studio</b><span className="sep">/</span>
           <span className="accent">2022 → NOW</span>
@@ -156,6 +157,11 @@ export default function NowStudioCaseStudy() {
 
       <Tldr
         readMinutes={11}
+        calls={[
+          { call: "Two steps in, not six tiles.", why: "About 90% of devs need two of the six jobs, and the full grid read as six things to learn on day one.", chapter: "decisions", num: "§03" },
+          { call: "Six save-and-resume steps, not a wizard.", why: "One linear wizard couldn’t carry six stores’ policy trees, and devs leave mid-flow and come back later.", chapter: "decisions", num: "§03" },
+          { call: "Roles shaped like real studio teams.", why: "QA, Finance, Marketing and Producer scopes let a studio add a QA in two minutes without handing over billing.", chapter: "decisions", num: "§03" },
+        ]}
         problem={<>now.gg&rsquo;s cloud needed games at scale, but our team loaded them one at a time. Devs had no self-serve way to publish, test or get paid.</>}
         role={<>Lead product designer, 2022 to now. Co-led v1 with a peer, solo from v2, PM-led roadmap, with front, back and SDK engineering leads.</>}
         shipped={<>Three overhauls: a self-serve bridge, a 5-bucket publishing surface, then a multi-store dashboard with payments, analytics and RBAC.</>}
@@ -871,10 +877,12 @@ export default function NowStudioCaseStudy() {
         </div>
       </section>
 
+      <CaseContact />
+
       {/* NEXT */}
-      <Link className="next-cs" href="/gamification">
-        <div className="sub">— NEXT &nbsp; ·  &nbsp; <b>Case 04</b> &nbsp; — &nbsp; Selected Work · 2020 → 2024</div>
-        <div className="next-title">Gamification &nbsp; — &nbsp; <em>six surfaces, one loop</em><span className="arrow">→</span></div>
+      <Link className="next-cs" href="/float">
+        <div className="sub">— NEXT &nbsp; ·  &nbsp; <b>Case 03</b> &nbsp; — &nbsp; Selected Work · 2023 → NOW</div>
+        <div className="next-title">Float &nbsp; — &nbsp; <em>one parent DS, four product children</em><span className="arrow">↗</span></div>
       </Link>
 
       <footer className="cs-foot">

@@ -45,7 +45,9 @@ export function Magnetic({
   );
 }
 
-/* ---------- CountUp: number ticks up when it scrolls into view ---------- */
+/* ---------- CountUp: the real number ships in the HTML, so previews, readers and a slow
+   script never show "0". A number that starts below the fold drops to 0 there, unseen,
+   and ticks up when it scrolls in; one already on screen at load stays put. ---------- */
 export function CountUp({
   value,
   prefix = "",
@@ -60,17 +62,30 @@ export function CountUp({
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "0px 0px -10% 0px" });
   const reduce = useReducedMotion();
-  const [n, setN] = useState(0);
+  const [n, setN] = useState(value);
+  const [armed, setArmed] = useState(false);
 
   useEffect(() => {
-    if (!inView) return;
+    const el = ref.current;
+    if (!el || reduce) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) return;
+    const t = window.setTimeout(() => {
+      setArmed(true);
+      setN(0);
+    }, 0);
+    return () => window.clearTimeout(t);
+  }, [reduce]);
+
+  useEffect(() => {
+    if (!inView || !armed) return;
     const controls = animate(0, value, {
       duration: reduce ? 0 : duration,
       ease: [0.16, 1, 0.3, 1],
       onUpdate: (v) => setN(Math.round(v)),
     });
     return () => controls.stop();
-  }, [inView, value, duration, reduce]);
+  }, [inView, armed, value, duration, reduce]);
 
   return (
     <span ref={ref} className="hm-count">

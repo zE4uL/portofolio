@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import CaseStudyChrome from "@/components/case-study/CaseStudyChrome";
 import { HeroDeck, deckFromAssets } from "@/components/case-study/HeroDeck";
 import Tldr from "@/components/case-study/Tldr";
+import CaseContact from "@/components/case-study/CaseContact";
 import SecHead from "@/components/case-study/SecHead";
 import Compare from "@/components/case-study/Compare";
 import FlowScrubber, { type ScrubStep } from "@/components/case-study/FlowScrubber";
@@ -102,7 +103,7 @@ export default function AiNativeWorkflowCaseStudy() {
       {/* HERO */}
       <section className="hero-cs">
         <div className="breadcrumb">
-          <span>Case 02</span><span className="sep">/</span>
+          <span>Case 06</span><span className="sep">/</span>
           <span>Selected Work</span><span className="sep">/</span>
           <b>AI-Native Workflow</b><span className="sep">/</span>
           <span className="accent">2025 → NOW</span>
@@ -173,6 +174,11 @@ export default function AiNativeWorkflowCaseStudy() {
 
       <Tldr
         readMinutes={8}
+        calls={[
+          { call: "Make the system readable first.", why: "Agents produce slop from raw values, so tokens, variants and a live inventory came before any automation.", chapter: "framing", num: "§02" },
+          { call: "Code is canonical, Figma mirrors it.", why: "Designs kept drifting from the build, so Forge, Land and Tether keep both sides linked and Parity diffs them before ship.", chapter: "moves", num: "§03" },
+          { call: "Teach the loop, don’t hand it off.", why: "Three workshops took it from the design team to PM, dev and QA. Ten people run it now.", chapter: "moves", num: "§03" },
+        ]}
         problem={<>Figma-to-code handoff was the slowest loop on 6labs. Designs drifted from the build and every screen was effectively made twice.</>}
         role={<>Built solo, end to end, then taught to 6labs design, PM, dev and QA in workshops rather than handed off.</>}
         shipped={<>4 Claude Code skills, 3 Figma plugins and 3 internal workshops, with Storybook as the single source of truth for components.</>}
@@ -656,10 +662,12 @@ export default function AiNativeWorkflowCaseStudy() {
         </div>
       </section>
 
+      <CaseContact />
+
       {/* NEXT CASE STUDY */}
-      <Link className="next-cs" href="/nowstudio">
-        <div className="sub">— NEXT &nbsp; ·  &nbsp; <b>Case 03</b> &nbsp; — &nbsp; Selected Work · 2022 → NOW</div>
-        <div className="next-title">now Studio &nbsp; — &nbsp; <em>multi-store publishing for games</em><span className="arrow">↗</span></div>
+      <Link className="next-cs" href="/amway-india">
+        <div className="sub">— NEXT &nbsp; ·  &nbsp; <b>Case 07</b> &nbsp; — &nbsp; Selected Work · 2020 → 2021</div>
+        <div className="next-title">Amway India &nbsp; — &nbsp; <em>e-commerce at distributor scale</em><span className="arrow">↗</span></div>
       </Link>
 
       <footer className="cs-foot">

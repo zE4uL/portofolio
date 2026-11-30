@@ -301,6 +301,22 @@ export default function StoryShell() {
     });
   }, []);
 
+  // TL;DR calls jump to the chapter that argues them, and open it if Skim folded it.
+  // Without JS they stay plain #anchors.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest<HTMLAnchorElement>("a.tldr-call");
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      const c = chapters.find((ch) => ch.id === decodeURIComponent(a.hash.slice(1)));
+      if (!c) return;
+      e.preventDefault();
+      if (mode === "skim") expandOne(c.id);
+      go(c);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [chapters, mode, go, expandOne]);
+
   // lightbox keyboard + scroll lock
   useEffect(() => {
     if (open === null) return;

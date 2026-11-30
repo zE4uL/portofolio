@@ -93,10 +93,10 @@ export const WORK: WorkTile[] = [
   {
     slug: "gamification",
     title: "Gamification",
-    line: "Six surfaces, one behaviour loop: quests, cashback, currency, rewards.",
+    line: "Eight surfaces, one behaviour loop: quests, cashback, currency, rewards.",
     metric: "~$300K/mo player spend",
-    role: "Product designer",
-    years: "2020 → 2024",
+    role: "Product → Senior",
+    years: "2021 → 2025",
     image: "/images/work/gamification/bsxQuests.jpg",
     imageAlt: "BlueStacks Quests reward surfaces",
     url: "bluestacks · now.gg",

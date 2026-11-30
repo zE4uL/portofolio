@@ -3,12 +3,12 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Amway India — direct-selling app & web",
   description:
-    "Redesigning Amway India's distributor-facing apps and web touchpoints — research, IA, and pattern library work that paused before shipping.",
+    "Case study: contract product designer at Amway India, leading the design system and sharing the app and web redesign on a two-designer pod. Shipped in part; the long-form research lives on Behance.",
   alternates: { canonical: "/amway-india" },
   openGraph: {
     title: "Amway India — direct-selling app & web · Ziaul Islam",
     description:
-      "Distributor-facing app and web work for Amway India — research, IA, and pattern library.",
+      "Led the design system and shared the app and web redesign on a two-designer pod. Shipped in part.",
     url: "/amway-india",
     type: "article",
   },

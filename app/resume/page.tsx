@@ -88,7 +88,7 @@ export default function ResumePage() {
                 <strong>BlueStacks core platform</strong> <em>(2021 → 2025)</em> — Designed across <strong>10 surfaces</strong> of the world&rsquo;s most-used Android emulator (500M+ users, 200+ countries). Cloud era (BSX, Console Mode), revenue (Payments SDK, Ads), Mobile (~1M+ installs across three iterations), and the Moments work that seeded 6labs.
               </li>
               <li>
-                <strong>Gamification</strong> <em>(2021 → 2024)</em> — Six behavior-loop surfaces: launcher Quests, Payments cashback, receipt mini-games, LINE/Telegram bots, now.gg Profile, PlayPal Mobile. <strong>~$300K/month</strong> in player IAP spend across the stack. Retired Quests when the publisher market pivoted CPI → ROAS — shipping discipline, not a failed feature.
+                <strong>Gamification</strong> <em>(2021 → 2025)</em> — Eight behavior-loop surfaces: launcher Quests, Payments cashback, receipt mini-games, LINE/Telegram bots, now.gg Profile, PlayPal Mobile, the cloud GameRoom, and Snake Planet, an in-house demo game. <strong>~$300K/month</strong> in player IAP spend across the stack. Retired Quests when the publisher market pivoted CPI → ROAS — shipping discipline, not a failed feature.
               </li>
             </ul>
           </div>

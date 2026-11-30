@@ -85,3 +85,22 @@ rail markers, and that every screenshot opens in the lightbox with a human capti
 
 Addendum: `Compare` accepts `beforeMark` / `afterMark` (defaults `×` / `→`). Use neutral marks such as `◇` / `◆`
 when the pair is a staged progression rather than a killed vs shipped decision.
+
+## The TL;DR says why, not just what (2026-11-30)
+
+Hiring-manager research (NN/g's survey of 204 UX hiring managers; Erik Kennedy's annotated portfolio
+guide) puts the decisions and trade-offs on the 60-second path. So `<Tldr>` takes `calls`: three
+decisions, each `{ call, why, chapter, num }`, rendered as "◆ Three calls, and why" under the four
+cells. Each card links to the chapter that argues the call; in Skim, clicking it also unfolds that
+chapter.
+
+- `call` ≤ 8 words, the decision itself ("Six save-and-resume steps, not a wizard."). Name the killed
+  path when there was one.
+- `why` one sentence ≤ 22 words, lifted from the chapter, with its real number if it has one.
+- Same honesty rules as decks. Amway India gets no `calls` (its content is locked as-is).
+
+Every case page ends with `<CaseContact />` right before the next-case block: the reader who is
+convinced gets email / resume / LinkedIn, the one who is not gets the next case.
+
+Case numbers follow the home grid order: 01 6labs.ai → 02 nowStudio → 03 Float → 04 BlueStacks →
+05 Gamification → 06 AI-native workflow → 07 Amway India. Breadcrumb and each next-case block must agree.

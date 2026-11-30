@@ -63,7 +63,10 @@ void main(){
   // light theme: multiply-ish tint; dark theme: additive glow
   float edge = smoothstep(0.0, 0.35, uv.y) * smoothstep(1.0, 0.55, uv.y) * 0.6 + 0.4;
   alpha *= edge;
-  gl_FragColor = vec4(tint, alpha * mix(0.22, 0.27, uDark));
+  // the context is premultipliedAlpha: colour must be scaled by alpha, or the tint
+  // composites at full strength and washes out the text over it
+  float a = alpha * mix(0.22, 0.27, uDark);
+  gl_FragColor = vec4(tint * a, a);
 }
 `;
 

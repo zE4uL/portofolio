@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import CaseStudyChrome from "@/components/case-study/CaseStudyChrome";
 import { HeroDeck, deckFromAssets } from "@/components/case-study/HeroDeck";
 import Tldr from "@/components/case-study/Tldr";
+import CaseContact from "@/components/case-study/CaseContact";
 import SecHead from "@/components/case-study/SecHead";
 import FlowScrubber, { type ScrubStep } from "@/components/case-study/FlowScrubber";
 import { Slot } from "@/components/assets/Slot";
@@ -163,7 +164,7 @@ export default function SixLabsCaseStudy() {
             <p>4 agents shipped<br /><b>1 held back</b></p>
           </div>
           <div>
-            <h6>Demos</h6>
+            <h6>Pilot markets</h6>
             <p>US · Japan · Korea<br />Free Fire–class title</p>
           </div>
         </div>
@@ -171,7 +172,7 @@ export default function SixLabsCaseStudy() {
         <div className="hero-role">
           <div className="hero-role-cell">
             <span className="hero-role-kicker">— What I owned</span>
-            <p className="hero-role-text">Design end-to-end — <em>whiteboard sketch to live pilot</em>. <b>4 agents shipped, 1 held back</b> as the Guardian decision.</p>
+            <p className="hero-role-text">Design end to end — <em>whiteboard sketch to live pilot</em>. I set the two constraints (every insight traceable to real video, usable on day one) and designed all three iterations, from filtered video to the Barista on-ramp. <b>4 agents shipped, 1 held back.</b></p>
           </div>
           <div className="hero-role-cell">
             <span className="hero-role-kicker">— Worked with</span>
@@ -194,6 +195,11 @@ export default function SixLabsCaseStudy() {
 
       <Tldr
         readMinutes={9}
+        calls={[
+          { call: "Answers first, video as proof.", why: "Filtered playback already beat watching playtests, but devs asked for the answer, with the video underneath as evidence.", chapter: "iterations", num: "§03" },
+          { call: "Solve the question, not the agents.", why: "Both agents worked, yet devs didn’t know what to ask, so Barista proposes the question for each role.", chapter: "iterations", num: "§03" },
+          { call: "Hold Guardian back.", why: "Fraud detection touches real ad spend and real partners, so it waits for a higher accuracy bar.", chapter: "iterations", num: "§03" },
+        ]}
         problem={<>Game studios paid twice to understand players: once to run playtests, again to have people watch the recordings. BlueStacks had millions of hours of real gameplay video nobody was mining.</>}
         role={<>Sole designer, from whiteboard sketch to live pilot, with 2 PMs and a full dev + QA team.</>}
         shipped={<>A 4-agent product (Oracle, Radiologist, Barista, Forecaster) that answers &ldquo;where are players getting stuck&rdquo; in seconds, with video as proof. One agent, Guardian, held back on purpose.</>}
@@ -539,10 +545,12 @@ export default function SixLabsCaseStudy() {
         </div>
       </section>
 
+      <CaseContact />
+
       {/* NEXT CASE STUDY */}
-      <Link className="next-cs" href="/ai-native-workflow">
-        <div className="sub">— NEXT &nbsp; ·  &nbsp; <b>Case 02</b> &nbsp; — &nbsp; Selected Work · 2025 → NOW</div>
-        <div className="next-title">AI-Native Workflow &nbsp; — &nbsp; <em>that actually works</em><span className="arrow">↗</span></div>
+      <Link className="next-cs" href="/nowstudio">
+        <div className="sub">— NEXT &nbsp; ·  &nbsp; <b>Case 02</b> &nbsp; — &nbsp; Selected Work · 2022 → NOW</div>
+        <div className="next-title">now Studio &nbsp; — &nbsp; <em>multi-store publishing for games</em><span className="arrow">↗</span></div>
       </Link>
 
       <footer className="cs-foot">

@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import { Slot } from "@/components/assets/Slot";
 import { HeroDeck, deckFromAssets } from "@/components/case-study/HeroDeck";
 import Tldr from "@/components/case-study/Tldr";
+import CaseContact from "@/components/case-study/CaseContact";
 import CaseStudyChrome from "@/components/case-study/CaseStudyChrome";
 import SecHead from "@/components/case-study/SecHead";
 import FlowScrubber, { type ScrubStep } from "@/components/case-study/FlowScrubber";
@@ -79,7 +80,7 @@ export default function AmwayIndiaCaseStudy() {
 
       <section className="hero-cs">
         <div className="breadcrumb">
-          <span>Case 05</span><span className="sep">/</span>
+          <span>Case 07</span><span className="sep">/</span>
           <span>Selected Work</span><span className="sep">/</span>
           <b>Amway India</b><span className="sep">/</span>
           <span className="accent">2020 → 2021</span>
@@ -432,6 +433,8 @@ export default function AmwayIndiaCaseStudy() {
           </article>
         </div>
       </section>
+
+      <CaseContact />
 
       {/* BEHANCE CTA */}
       <a

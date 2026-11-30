@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "6labs.ai — AI-native design workflow",
+  title: "6labs.ai — AI gameplay analytics, sketch to paid pilot",
   description:
-    "Building a design org from scratch at 6labs.ai — Storybook as source of truth, Apparatus design system, and AI-native review loops with Figma + Claude.",
+    "Case study: sole designer on 6labs.ai, from a leadership whiteboard sketch to a 4-agent AI product that answers game developers’ questions in seconds, with gameplay video as proof. 12 studios in paid pilot across the US, Japan and Korea.",
   alternates: { canonical: "/6labs-ai" },
   openGraph: {
-    title: "6labs.ai — AI-native design workflow · Ziaul Islam",
+    title: "6labs.ai — AI gameplay analytics, sketch to paid pilot · Ziaul Islam",
     description:
-      "Building a design org from scratch at 6labs.ai — Storybook as source of truth, Apparatus design system, and AI-native review loops.",
+      "Sole designer, whiteboard sketch to a 4-agent AI product. 12 studios in paid pilot across the US, Japan and Korea.",
     url: "/6labs-ai",
     type: "article",
   },

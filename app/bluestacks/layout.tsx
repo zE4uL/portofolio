@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "BlueStacks — Android player redesign",
+  title: "BlueStacks — four years, ten surfaces",
   description:
-    "Multi-year redesign of BlueStacks' Android emulator — three iterations of the mobile spine, NVIDIA Highlights, and a polished gamer-first surface.",
+    "Case study: four years designing on the world’s most-used Android emulator (500M+ users): BlueStacks X, Console Mode, a dual-theme Payments SDK, ads, Moments, and a solo-designed mobile app with 1M+ installs.",
   alternates: { canonical: "/bluestacks" },
   openGraph: {
-    title: "BlueStacks — Android player redesign · Ziaul Islam",
+    title: "BlueStacks — four years, ten surfaces · Ziaul Islam",
     description:
-      "Multi-year redesign of the BlueStacks Android emulator — mobile spine, Highlights, and gamer-first surface.",
+      "Four years, ten surfaces on a 500M+ user Android emulator, from the Payments SDK to a solo-designed mobile app.",
     url: "/bluestacks",
     type: "article",
   },

@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import CaseStudyChrome from "@/components/case-study/CaseStudyChrome";
 import { HeroDeck, deckFromAssets } from "@/components/case-study/HeroDeck";
 import Tldr from "@/components/case-study/Tldr";
+import CaseContact from "@/components/case-study/CaseContact";
 import SecHead from "@/components/case-study/SecHead";
 import FlowScrubber, { type ScrubStep } from "@/components/case-study/FlowScrubber";
 import Compare from "@/components/case-study/Compare";
@@ -249,7 +250,7 @@ export default function GamificationCaseStudy() {
       {/* HERO */}
       <section className="hero-cs">
         <div className="breadcrumb">
-          <span>Case 04</span><span className="sep">/</span>
+          <span>Case 05</span><span className="sep">/</span>
           <span>Selected Work</span><span className="sep">/</span>
           <b>Gamification</b><span className="sep">/</span>
           <span className="accent">2021 → 2025</span>
@@ -320,6 +321,11 @@ export default function GamificationCaseStudy() {
 
       <Tldr
         readMinutes={10}
+        calls={[
+          { call: "Retire Quests, don’t retrofit it.", why: "Its loop paid out on installs. When publishers moved to ROAS, PlayPal was built around return play and IAP.", chapter: "surfaces", num: "§03" },
+          { call: "Reward where every payer looks.", why: "A short reveal on the payment completion screen, seen by 100% of payers, beat richer mechanics seen by a fraction.", chapter: "surfaces", num: "§03" },
+          { call: "One currency across every surface.", why: "nowBux let players earn on one surface and spend on another, which made eight features one system.", chapter: "setup", num: "§01" },
+        ]}
         problem={<>Players had no reason to come back between sessions, and publishers were buying installs that did not stick.</>}
         role={<>Product Designer, later Senior, across Payments, Cloud and Mobile PMs, plus growth, LiveOps, graphics and anti-fraud partners.</>}
         shipped={<>8 surfaces on one behaviour loop: Quests, cashback, receipt mini-games, LINE/Telegram bots, nowBux profile, PlayPal, GameRoom and Snake Planet.</>}
@@ -843,10 +849,12 @@ export default function GamificationCaseStudy() {
         </div>
       </section>
 
+      <CaseContact />
+
       {/* NEXT CASE STUDY */}
-      <Link className="next-cs" href="/float">
-        <div className="sub">— NEXT &nbsp; · &nbsp; <b>Case 05</b> &nbsp; — &nbsp; Selected Work · 2023 → NOW</div>
-        <div className="next-title">Float &nbsp; — &nbsp; <em>one parent DS, four product children</em><span className="arrow">↗</span></div>
+      <Link className="next-cs" href="/ai-native-workflow">
+        <div className="sub">— NEXT &nbsp; ·  &nbsp; <b>Case 06</b> &nbsp; — &nbsp; Selected Work · 2025 → NOW</div>
+        <div className="next-title">AI-Native Workflow &nbsp; — &nbsp; <em>that actually works</em><span className="arrow">↗</span></div>
       </Link>
 
       <footer className="cs-foot">

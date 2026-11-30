@@ -6,6 +6,7 @@ import { useEffect } from "react";
 import { Slot } from "@/components/assets/Slot";
 import { HeroDeck, deckFromAssets } from "@/components/case-study/HeroDeck";
 import Tldr from "@/components/case-study/Tldr";
+import CaseContact from "@/components/case-study/CaseContact";
 import CaseStudyChrome from "@/components/case-study/CaseStudyChrome";
 import SecHead from "@/components/case-study/SecHead";
 import FlowScrubber, { type ScrubStep } from "@/components/case-study/FlowScrubber";
@@ -87,7 +88,7 @@ export default function BluestacksCaseStudy() {
       {/* HERO */}
       <section className="hero-cs">
         <div className="breadcrumb">
-          <span>Case 06</span><span className="sep">/</span>
+          <span>Case 04</span><span className="sep">/</span>
           <span>Selected Work</span><span className="sep">/</span>
           <b>BlueStacks</b><span className="sep">/</span>
           <span className="accent">2021 → 2025</span>
@@ -155,6 +156,11 @@ export default function BluestacksCaseStudy() {
 
       <Tldr
         readMinutes={12}
+        calls={[
+          { call: "One Payments SDK, two brand themes.", why: "Finance and compliance ruled out two codebases, so I proposed one flow, identical in both products, with theme tokens swapped at entry.", chapter: "era-revenue", num: "§03" },
+          { call: "Ads placed as a retention trade-off.", why: "Six of twenty possible slots, each weighed against the chance a player closes the app and doesn’t come back.", chapter: "era-revenue", num: "§03" },
+          { call: "Mobile in three cuts.", why: "The alpha proved the desktop-to-mobile bridge before any store, rewards or discovery were built.", chapter: "era-moments", num: "§04" },
+        ]}
         problem={<>The world&rsquo;s most-used Android emulator was moving to cloud, adding revenue surfaces and going mobile, with a two-designer team.</>}
         role={<>Product Designer, promoted to Senior in March 2024. Solo from 2022, working with PMs, engineering leads and the SDK team.</>}
         shipped={<>Ten surfaces: BSX, Console Mode, Game Browser, Payments SDK, Ads, Moments, Mobile and more, on one design system.</>}
@@ -895,10 +901,12 @@ export default function BluestacksCaseStudy() {
         </div>
       </section>
 
+      <CaseContact />
+
       {/* NEXT CASE STUDY */}
-      <Link className="next-cs" href="/amway-india">
-        <div className="sub">— NEXT &nbsp; ·  &nbsp; <b>Case 07</b> &nbsp; — &nbsp; Selected Work · 2020 → 2021</div>
-        <div className="next-title">Amway India &nbsp; — &nbsp; <em>e-commerce at distributor scale</em><span className="arrow">↗</span></div>
+      <Link className="next-cs" href="/gamification">
+        <div className="sub">— NEXT &nbsp; ·  &nbsp; <b>Case 05</b> &nbsp; — &nbsp; Selected Work · 2021 → 2025</div>
+        <div className="next-title">Gamification &nbsp; — &nbsp; <em>eight surfaces, one loop</em><span className="arrow">↗</span></div>
       </Link>
 
       <footer className="cs-foot">

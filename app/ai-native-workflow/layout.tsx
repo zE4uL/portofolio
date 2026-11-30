@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "AI-native workflow — design × engineering",
+  title: "AI-native workflow — the Figma↔code round trip",
   description:
-    "How I use Claude Code, Figma MCP, and Storybook to compress design-to-code from days to hours — without losing taste, intent, or accessibility.",
+    "Case study: a design-to-code workflow built solo at 6labs — 4 Claude Code skills, 3 Figma plugins and 3 workshops, with Storybook as the source of truth. 10 people use it as the team default, and 6labs.ai was designed in it.",
   alternates: { canonical: "/ai-native-workflow" },
   openGraph: {
-    title: "AI-native workflow — design × engineering · Ziaul Islam",
+    title: "AI-native workflow — the Figma↔code round trip · Ziaul Islam",
     description:
-      "Compressing design-to-code with Claude Code, Figma MCP, and Storybook — without losing taste, intent, or accessibility.",
+      "4 Claude Code skills, 3 Figma plugins, 3 workshops. The team default, and the system 6labs.ai was designed in.",
     url: "/ai-native-workflow",
     type: "article",
   },
